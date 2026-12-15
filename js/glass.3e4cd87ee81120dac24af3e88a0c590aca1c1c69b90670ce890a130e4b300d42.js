@@ -1,6 +1,6 @@
 (function(){
  // Text links use a small press offset, without preparing a glass surface.
- const buttonLinkSelector='a.pub-tag.link,a.poster-tag,a.tag-option,.post-tags a,.social-links a,.nav a,.mobile-menu a,a.blog-cover-link,a.profile-home,a.ref-brand,a.skip-link';
+ const buttonLinkSelector='a.pub-tag.link,.publication-card > .pub-card-header > a.pub-tag.source,a.poster-tag,a.tag-option,.post-tags a,.social-links a,.nav a,.mobile-menu a,a.blog-cover-link,a.blog-back-link,a.inline-post-search,.page-directory-material .page-toc a,a.profile-home,a.ref-brand,a.skip-link,a.research-timeline-link';
  function textLinkFor(target){
   if(!(target instanceof Element))return null;
   const link=target.closest('a[href]');

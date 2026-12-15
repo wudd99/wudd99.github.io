@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="canonical" href="https://yihaow.com/research-timeline/">
+  <meta name="description" content="Yihao Wu’s research timeline, from early IC work to the m-Zephyr and COBI Ising chips.">
+  <title>Research Timeline · Yihao Wu</title>
+  <link rel="icon" href="/favicon.ico">
+  <link rel="preload" href="/fonts/lato-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/research-axis.f1f95e88e5e9bb51505912d79499be930f81345100c77dab3cdbc5074b02532e.css" integrity="sha256-8fleiOXpu1FQWRLXlJm&#43;kw&#43;BNFEAx32rPNvFB0sCUy4=">
+  <script src="/vendor/gsap/gsap.min.js" defer></script>
+  <script src="/vendor/gsap/ScrollTrigger.min.js" defer></script>
+  <script src="/js/ising-degree-data.debdf042c3b7227a8e0de099a90b57cb01c6576bece44404aff08d0023fc6129.js" integrity="sha256-3r3wQsO3InqODeCZqQtXywHGV2vs5EQEr/CNACP8YSk=" defer></script>
+  <script src="/js/research-axis.abc29dae58e768c218700ffd7eae74b1aa94ca603c7d908656e0384d632f40ab.js" integrity="sha256-q8KdrljnaMIYcA/9fq50saqUymA8fZCGVuA4TWMvQKs=" defer></script>
+  <script src="/js/research-transition.421b150f85d6dae0b6ed25badd52300ffd6cb56ffb616773dc22c6148cdb48d2.js" integrity="sha256-QhsVD4XW2uC27SW63VIwD/1stW/7YWdz3CLGFIzbSNI=" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#research-timeline">Skip to timeline</a>
+  <header class="site-header">
+    <nav class="site-nav" aria-label="Timeline navigation">
+      <a class="home-link" href="/#research-timeline">Yihao Wu <span>Home</span></a>
+      <div class="year-nav">
+        <a href="#m-zephyr">2025<span> m‑Zephyr</span></a>
+        <a href="#cobi">2026<span> COBI</span></a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="research-timeline" class="research-axis" tabindex="-1">
+    <div class="axis-spine" aria-hidden="true"><span class="axis-fill"></span></div>
+    <header class="axis-intro">
+      <h1>Research <span>timeline.</span></h1>
+      <p>From early sensing and IC design to denser Ising computing hardware.</p>
+    </header>
+
+    <ol class="axis-events">
+      <li class="axis-event origin" id="pzt">
+        <div class="axis-node"><span>2022–24</span></div>
+        <div class="event-copy">
+          <h2>Early sensing and IC design</h2>
+          <p>Early work on a PZT MEMS temperature sensor led into IC design, testing and two 65 nm chip tape-outs in 2024.</p>
+        </div>
+      </li>
+
+      <li class="axis-event zephyr" id="m-zephyr">
+        <div class="axis-node"><time datetime="2025">2025</time></div>
+        <div class="event-copy">
+          <h2>m‑Zephyr</h2>
+          <p class="venue">VLSI Symposium</p>
+          <p>A modified 3D Zephyr topology mapped onto a 2D chip. Each spin connects in six directions. Four links per direction give <strong>24 connections per spin</strong>.</p>
+          <dl class="chip-metrics">
+            <div><dt>Spins</dt><dd>240</dd></div>
+            <div><dt>Coefficient width</dt><dd>7 bit</dd></div>
+          </dl>
+          <a class="paper-link" href="/files/papers/m-Zephyr_A_Digital_In-Memory_Ising_Chip_with_240_Spins_Featuring_Enhanced_Connectivity_Based_on_a_Modified_3D_Zephyr_Topology.pdf">Read the m‑Zephyr paper</a>
+        </div>
+        <figure class="die">
+          <img src="/images/research-story/m-zephyr.webp" alt="m-Zephyr die micrograph showing the central spin array" width="358" height="646" loading="lazy">
+          <figcaption>m‑Zephyr die micrograph</figcaption>
+        </figure>
+      </li>
+
+      <li class="axis-event connectivity" id="connectivity">
+        <div class="axis-node axis-node-small" aria-hidden="true"><span></span></div>
+        <div class="analysis-track">
+          <section class="degree-study" aria-labelledby="degree-heading">
+            <header class="degree-copy">
+              <h2 id="degree-heading">24 <span aria-hidden="true">→</span><span class="sr-only"> to </span> <em>56</em></h2>
+              <p><strong>2.33×</strong> as many connections per spin. m‑Zephyr groups them in six directions. COBI uses a denser, column-bipartite topology.</p>
+            </header>
+            <figure class="degree-stage">
+              <div class="degree-pair">
+                <div>
+                  <img src="/images/research-story/degree-24.webp" alt="One spin with four links in each of six directions: upper left, left, lower left, upper right, right and lower right" width="1280" height="940" loading="lazy">
+                  <p><strong>m‑Zephyr</strong> · 6 directions × 4 links</p>
+                </div>
+                <div>
+                  <img src="/images/research-story/degree-56.webp" alt="One spin with 56 incident links arranged in seven columns" width="1280" height="940" loading="lazy">
+                  <p><strong>COBI</strong> · 56 connections per spin</p>
+                </div>
+              </div>
+              <figcaption>Schematic of connections to one spin</figcaption>
+            </figure>
+          </section>
+        </div>
+        <div class="story-runway" hidden>
+          <div class="story-screen">
+            <div class="story-copy" aria-hidden="true">
+              <p class="story-kicker">Connections per spin</p>
+              <p class="story-number">24</p>
+              <div class="story-beats">
+                <div class="story-beat"><h3>m‑Zephyr</h3><p>Six directions. Four links in each.</p></div>
+                <div class="story-beat"><h3>Six groups around one spin</h3><p>The die gives way to its link schematic.</p></div>
+                <div class="story-beat"><h3>32 additional links</h3><p>The endpoints rearrange into columns.</p></div>
+                <div class="story-beat"><h3>COBI</h3><p>56 links per spin with 8-bit coefficients.</p></div>
+              </div>
+            </div>
+            <canvas class="story-art" width="760" height="520" aria-hidden="true"></canvas>
+            <div class="story-nav">
+              <div class="story-track" aria-hidden="true">
+                <span>2025 <b>m‑Zephyr</b></span>
+                <span class="story-track-line"><i></i></span>
+                <span>2026 <b>COBI</b></span>
+              </div>
+              <a href="#cobi" class="story-skip">Skip to COBI <span aria-hidden="true">↓</span></a>
+            </div>
+          </div>
+        </div>
+      </li>
+
+      <li class="axis-event cobi" id="cobi">
+        <div class="axis-node"><time datetime="2026">2026</time></div>
+        <div class="event-copy">
+          <h2>COBI</h2>
+          <p class="venue">ISSCC</p>
+          <p>Column-by-column activation and local buses give each spin <strong>56 connections</strong>. The chip demonstrated 64-node community detection and a segmented mapping of 24 × 24 BPSK MIMO detection.</p>
+          <dl class="chip-metrics">
+            <div><dt>Spin processing elements</dt><dd>64</dd></div>
+            <div><dt>Coefficient width</dt><dd>8 bit</dd></div>
+          </dl>
+          <a class="paper-link" href="/files/papers/10.8_COBI_A_Degree-of-56_Column-Bipartite_Densely_Connected_Digital_Ising_Chip_with_8b_Spin_Coefficients.pdf">Read the COBI paper</a>
+        </div>
+        <figure class="die">
+          <img src="/images/research-story/cobi.webp" alt="COBI die micrograph showing the Ising core and gold bond wires" width="594" height="1050" loading="lazy">
+          <figcaption>COBI die micrograph</figcaption>
+        </figure>
+      </li>
+
+      <li class="axis-event comparison" id="chip-comparison">
+        <div class="axis-node axis-node-small" aria-hidden="true"><span></span></div>
+        <section class="comparison-content" aria-labelledby="comparison-heading">
+          <h2 id="comparison-heading">At a glance</h2>
+          <table>
+            <caption class="sr-only">m-Zephyr and COBI comparison</caption>
+            <thead><tr><th scope="col">Metric</th><th scope="col">m‑Zephyr</th><th scope="col">COBI</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Connections per spin</th><td class="orange">24</td><td class="yellow">56</td></tr>
+              <tr><th scope="row">Spins</th><td>240</td><td>64</td></tr>
+              <tr><th scope="row">Coefficient width</th><td>7 bit</td><td>8 bit</td></tr>
+              <tr><th scope="row">Reported hard Max-Cut time</th><td>&lt;180 ns <small>0.8–1.2 V core supply</small></td><td>&lt;72 ns <small>1.2 V · 111.11 MHz</small></td></tr>
+            </tbody>
+          </table>
+          <p class="comparison-note">Timing figures use each paper’s own benchmark setup and problem instances.</p>
+        </section>
+      </li>
+      <li class="axis-event timeline-end" id="now">
+        <div class="axis-node"><i class="now-marker" aria-hidden="true"></i><span>Now</span></div>
+        <div class="event-copy">
+          <h2>Beyond Ising computing</h2>
+          <p>Current directions include predictive coding, complex industrial systems and sensor-compute integration.</p>
+        </div>
+      </li>
+    </ol>
+    <footer class="axis-footer"><a href="/#research-timeline">Back to Yihao Wu’s homepage</a></footer>
+  </main>
+</body>
+</html>

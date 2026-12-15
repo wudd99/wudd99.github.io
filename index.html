@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en-us">
 <head>
-	<meta name="generator" content="Hugo 0.145.0"><link rel="stylesheet" href="/css/liquidgl-prototype.5c8b8d3e768304d7b6e18f38ba24d989c65656714c7841e24dd88617c719ea6c.css" integrity="sha256-XIuNPnaDBNe24Y84uiTZicZWVnFMeEHiTdiGF8cZ6mw=">
+	<meta name="generator" content="Hugo 0.145.0"><link rel="stylesheet" href="/css/liquidgl-prototype.6a75f1eb584b3226016bcfb3c821d0b1ce700a600fdf7c6037a5fffe37b94d47.css" integrity="sha256-anXx61hLMiYBa8&#43;zyCHQsc5wCmAP33xgN6X//je5TUc=">
   <meta charset="UTF-8">
 <title>Yihao Wu | PhD Student, UCSB</title>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -31,7 +31,7 @@
   (function() {
     try {
       var root = document.documentElement;
-      var isDark = localStorage.getItem('dark-mode') === 'true';
+      var isDark = (localStorage.getItem('dark-mode') ?? String(matchMedia('(prefers-color-scheme: dark)').matches)) === 'true';
       root.classList.add('js-enabled');
       root.classList.toggle('dark-mode', isDark);
       root.dataset.theme = isDark ? 'dark' : 'light';
@@ -79,13 +79,19 @@
 
 
 <link rel="stylesheet" href="/css/layout.be79b68672d7b7672112be8dff8585e6df6550debb96417275934b70a0021f01.css" integrity="sha256-vnm2hnLXt2chEr6N/4WF5t9lUN67lkFydZNLcKACHwE=">
-<link rel="stylesheet" href="/css/macaron.78404f0d706b3d52831fd45ac5beb0ab4f080290cfecb731b85ac240aa69d88b.css" integrity="sha256-eEBPDXBrPVKDH9Raxb6wq08IApDP7LcxuFrCQKpp2Is=">
+<link rel="stylesheet" href="/css/macaron.e0f13f5810638716a6d2ceafbe0ed32627cbf6d562837d578b89c3c2f452e8ee.css" integrity="sha256-4PE/WBBjhxam0s6vvg7TJifL9tVig31Xi4nDwvRS6O4=">
 
 <link rel="canonical" href="https://yihaow.com/">
 
 <link rel="stylesheet" href="/css/text-links.0b1931329d3f3ec7b42b2ba0f02b59eba1420149266d307e38acb5852d4f26a2.css" integrity="sha256-CxkxMp0/Pse0Kyug8CtZ66FCAUkmbTB&#43;OKy1hS1PJqI=">
 
 <link rel="stylesheet" href="/css/mobile-menu-glass.16344fb11d08f317aa874905ae9d01220c1c6dec8f0b7ede2604344d969dc5d4.css" integrity="sha256-FjRPsR0I8xeqh0kFrp0BIgwcbeyPC37eJgQ0TZadxdQ=">
+
+
+  <link rel="stylesheet" href="/css/site-ui.693abb73e34124106cfbfe65d70a41458de26b2f00ee12e414baa2441f768329.css" integrity="sha256-aTq7c&#43;NBJBBs&#43;/5l1wpBRY3iay8A7hLkFLqiRB92gyk=">
+
+  <link rel="stylesheet" href="/css/sand-mist.4cd39f4cdd960edae1fb2b40ed37d428a3add27d7aad14c46a842f57002f4f7e.css" integrity="sha256-TNOfTN2WDtrh&#43;ytA7TfUKKOt0n16rRTEaoQvVwAvT34=">
+
 </head>
 <body data-page="home">
 
@@ -95,7 +101,7 @@
 <script>
   (function() {
     try {
-      var isDark = localStorage.getItem('dark-mode') === 'true';
+      var isDark = (localStorage.getItem('dark-mode') ?? String(matchMedia('(prefers-color-scheme: dark)').matches)) === 'true';
       document.documentElement.classList.toggle('dark-mode', isDark);
       document.documentElement.dataset.theme = isDark ? 'dark' : 'light';
       document.body.classList.toggle('dark-mode', isDark);
@@ -103,33 +109,43 @@
   })();
 </script>
 
-  <header class="ref-topbar"><a class="ref-brand" href="/"><img src="/images/profile-light.webp" alt="" width="42" height="42"><span>Yihao Wu<small>PhD Student · UCSB</small></span></a><button type="button" class="hamburger" id="retainedMenu" aria-label="Open navigation menu" aria-controls="mobileMenu" aria-expanded="false"><svg class="ui-icon tabler-icon" data-icon="tabler-menu-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <header class="ref-topbar"><a class="ref-brand" href="/"><img src="/images/profile-light.webp" alt="" width="42" height="42"><span>Yihao Wu<small>PhD Student · UCSB</small></span></a>
+<div class="topbar-links" role="group" aria-label="Academic and contact links"><a href="mailto:yihao_wu@ucsb.edu" aria-label="Email Yihao Wu" title="Email"><svg class="brand-icon ui-icon tabler-icon" data-icon="tabler-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M3 7a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v10a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-10z" />
+  <path d="M3 7l9 6l9 -6" /></svg></a><a href="https://scholar.google.com/citations?user=1hvJRIQAAAAJ&amp;hl" target="_blank" rel="noopener" aria-label="Google Scholar" title="Google Scholar"><svg class="brand-icon ui-icon tabler-icon" data-icon="tabler-brand-google" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M20.945 11a9 9 0 1 1 -3.284 -5.997l-2.655 2.392a5.5 5.5 0 1 0 2.119 6.605h-4.125v-3h7.945z" /></svg></a><a href="https://www.linkedin.com/in/yihao-wu-a91474255/" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><svg class="brand-icon ui-icon tabler-icon" data-icon="tabler-brand-linkedin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M8 11v5" />
+  <path d="M8 8v.01" />
+  <path d="M12 16v-5" />
+  <path d="M16 16v-3a2 2 0 1 0 -4 0" />
+  <path d="M3 7a4 4 0 0 1 4 -4h10a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4h-10a4 4 0 0 1 -4 -4z" /></svg></a><a href="https://orcid.org/0009-0003-5126-0961" target="_blank" rel="noopener" aria-label="ORCID" title="ORCID"><svg class="brand-icon" data-icon="line-awesome-orcid" fill="currentColor" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><path d="M 16 3 C 8.8321388 3 3 8.832144 3 16 C 3 23.167856 8.8321388 29 16 29 C 23.167861 29 29 23.167856 29 16 C 29 8.832144 23.167861 3 16 3 z M 16 5 C 22.086982 5 27 9.9130223 27 16 C 27 22.086978 22.086982 27 16 27 C 9.9130183 27 5 22.086978 5 16 C 5 9.9130223 9.9130183 5 16 5 z M 11 8 A 1 1 0 0 0 11 10 A 1 1 0 0 0 11 8 z M 10 11 L 10 22 L 12 22 L 12 11 L 10 11 z M 14 11 L 14 12 L 14 22 L 18.5 22 C 21.525577 22 24 19.525577 24 16.5 C 24 13.474423 21.525577 11 18.5 11 L 14 11 z M 16 13 L 18.5 13 C 20.444423 13 22 14.555577 22 16.5 C 22 18.444423 20.444423 20 18.5 20 L 16 20 L 16 13 z"/></svg></a>
+</div>
+<button type="button" class="hamburger" id="retainedMenu" aria-label="Open navigation menu" aria-controls="mobileMenu" aria-expanded="false"><svg class="ui-icon tabler-icon" data-icon="tabler-menu-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" d="M0 0h24v24H0z" fill="none"/>
   <path d="M4 6l16 0" />
   <path d="M4 12l16 0" />
   <path d="M4 18l16 0" /></svg></button></header>
 
   <nav class="mobile-menu" id="mobileMenu" aria-label="Mobile navigation" aria-hidden="true" inert><button type="button" class="close-menu" id="closeMenu" aria-label="Close navigation menu"><svg class="ui-icon tabler-icon" data-icon="tabler-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" d="M0 0h24v24H0z" fill="none"/>
   <path d="M18 6l-12 12" />
-  <path d="M6 6l12 12" /></svg></button><ul><li><a href="/" class="active" aria-current="page"><svg class="ui-icon tabler-icon" data-icon="tabler-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M6 6l12 12" /></svg></button><ul><li><a href="/" class="active glass-lens" aria-current="page"><svg class="ui-icon tabler-icon" data-icon="tabler-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" d="M0 0h24v24H0z" fill="none"/>
   <path d="M5 12l-2 0l9 -9l9 9l-2 0" />
   <path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-7" />
-  <path d="M9 21v-6a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v6" /></svg><span>Home</span></a></li><li><a href="/blog/"><svg class="ui-icon tabler-icon" data-icon="tabler-pencil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M9 21v-6a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v6" /></svg><span>Home</span></a></li>
+<li><a href="/news/"><svg class="ui-icon tabler-icon" data-icon="tabler-news" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d="M17 8h4v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V4h14v14a2 2 0 0 0 2 2M7 8h6M7 12h6M7 16h3" /></svg><span>News</span></a></li>
+<li><a href="/blog/"><svg class="ui-icon tabler-icon" data-icon="tabler-pencil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" d="M0 0h24v24H0z" fill="none"/>
   <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
-  <path d="M13.5 6.5l4 4" /></svg><span>Capybara’s Blog</span></a></li></ul><div class="mobile-home-sections"><p>On this page</p><nav aria-label="Page sections">
+  <path d="M13.5 6.5l4 4" /></svg><span>Capybara’s Blog</span></a></li></ul>
+<div class="mobile-home-sections page-directory-material"><p>On this page</p><nav aria-label="Page sections">
 
 <ol class="page-toc"><li><a href="#about">About</a></li><li><a href="#publications">Publications</a></li><li><a href="#poster">Posters</a></li><li><a href="#service">Academic Service</a></li><li><a href="#contact">Contact</a></li></ol>
 
 </nav>
-</div><div class="mobile-appearance"><button type="button" class="appearance-button" data-theme-toggle><svg class="ui-icon theme-moon tabler-icon" data-icon="tabler-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+</div><div class="mobile-appearance"><button type="button" class="appearance-button glass-lens" data-theme-toggle><svg class="ui-icon theme-moon tabler-icon" data-icon="tabler-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" d="M0 0h24v24H0z" fill="none"/>
   <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" /></svg><svg class="ui-icon theme-sun tabler-icon" data-icon="tabler-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" d="M0 0h24v24H0z" fill="none"/>
   <path d="M12 12m-4 0a4 4 0 1 0 8 0a4 4 0 1 0 -8 0" />
   <path d="M3 12h1m8 -9v1m8 8h1m-9 8v1m-6.4 -15.4l.7 .7m12.1 -.7l-.7 .7m0 11.4l.7 .7m-12.1 -.7l-.7 .7" /></svg><span data-theme-label>Dark mode</span></button><input type="checkbox" id="mobile-mode-toggle-checkbox" hidden tabindex="-1" aria-hidden="true"></div></nav>
 <div class="mobile-menu-backdrop" id="mobileMenuBackdrop" aria-hidden="true"></div>
-
-
-  
-
-  
 
 <div class="container">
 <aside class="sidebar" aria-label="Profile and site navigation"><div class="profile-card"><a class="profile-home" href="/" aria-label="Yihao Wu home"><img id="profilePhoto" src="/images/profile-light.webp" data-light-src="/images/profile-light.webp" data-dark-src="/images/profile-dark.webp" alt="Yihao Wu" width="144" height="144"></a><h2>Yihao Wu</h2><h3 lang="zh">吴逸豪</h3><p>PhD Student · UCSB</p><div class="social-links" role="group" aria-label="Social links"><a href="mailto:yihao_wu@ucsb.edu" aria-label="Email Yihao Wu" title="Email"><svg class="brand-icon ui-icon tabler-icon" data-icon="tabler-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" d="M0 0h24v24H0z" fill="none"/>
@@ -140,47 +156,51 @@
   <path d="M8 8v.01" />
   <path d="M12 16v-5" />
   <path d="M16 16v-3a2 2 0 1 0 -4 0" />
-  <path d="M3 7a4 4 0 0 1 4 -4h10a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4h-10a4 4 0 0 1 -4 -4z" /></svg></a><a href="https://orcid.org/0009-0003-5126-0961" target="_blank" rel="noopener" aria-label="ORCID" title="ORCID"><svg class="brand-icon" data-icon="line-awesome-orcid" fill="currentColor" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><path d="M 16 3 C 8.8321388 3 3 8.832144 3 16 C 3 23.167856 8.8321388 29 16 29 C 23.167861 29 29 23.167856 29 16 C 29 8.832144 23.167861 3 16 3 z M 16 5 C 22.086982 5 27 9.9130223 27 16 C 27 22.086978 22.086982 27 16 27 C 9.9130183 27 5 22.086978 5 16 C 5 9.9130223 9.9130183 5 16 5 z M 11 8 A 1 1 0 0 0 11 10 A 1 1 0 0 0 11 8 z M 10 11 L 10 22 L 12 22 L 12 11 L 10 11 z M 14 11 L 14 12 L 14 22 L 18.5 22 C 21.525577 22 24 19.525577 24 16.5 C 24 13.474423 21.525577 11 18.5 11 L 14 11 z M 16 13 L 18.5 13 C 20.444423 13 22 14.555577 22 16.5 C 22 18.444423 20.444423 20 18.5 20 L 16 20 L 16 13 z"/></svg></a></div></div>
+  <path d="M3 7a4 4 0 0 1 4 -4h10a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4h-10a4 4 0 0 1 -4 -4z" /></svg></a><a href="https://orcid.org/0009-0003-5126-0961" target="_blank" rel="noopener" aria-label="ORCID" title="ORCID"><svg class="brand-icon" data-icon="line-awesome-orcid" fill="currentColor" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><path d="M 16 3 C 8.8321388 3 3 8.832144 3 16 C 3 23.167856 8.8321388 29 16 29 C 23.167861 29 29 23.167856 29 16 C 29 8.832144 23.167861 3 16 3 z M 16 5 C 22.086982 5 27 9.9130223 27 16 C 27 22.086978 22.086982 27 16 27 C 9.9130183 27 5 22.086978 5 16 C 5 9.9130223 9.9130183 5 16 5 z M 11 8 A 1 1 0 0 0 11 10 A 1 1 0 0 0 11 8 z M 10 11 L 10 22 L 12 22 L 12 11 L 10 11 z M 14 11 L 14 12 L 14 22 L 18.5 22 C 21.525577 22 24 19.525577 24 16.5 C 24 13.474423 21.525577 11 18.5 11 L 14 11 z M 16 13 L 18.5 13 C 20.444423 13 22 14.555577 22 16.5 C 22 18.444423 20.444423 20 18.5 20 L 16 20 L 16 13 z"/></svg></a>
+</div></div>
 
-<nav class="nav" aria-label="Site navigation"><ul><li><a href="/" class="active" aria-current="page"><svg class="ui-icon tabler-icon" data-icon="tabler-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+<nav class="nav" aria-label="Site navigation"><ul><li><a href="/" class="active glass-lens" aria-current="page"><svg class="ui-icon tabler-icon" data-icon="tabler-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" d="M0 0h24v24H0z" fill="none"/>
   <path d="M5 12l-2 0l9 -9l9 9l-2 0" />
   <path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-7" />
-  <path d="M9 21v-6a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v6" /></svg><span>Home</span></a></li><li><a href="/blog/"><svg class="ui-icon tabler-icon" data-icon="tabler-pencil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M9 21v-6a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v6" /></svg><span>Home</span></a></li>
+<li><a href="/news/"><svg class="ui-icon tabler-icon" data-icon="tabler-news" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d="M17 8h4v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V4h14v14a2 2 0 0 0 2 2M7 8h6M7 12h6M7 16h3" /></svg><span>News</span></a></li>
+<li><a href="/blog/"><svg class="ui-icon tabler-icon" data-icon="tabler-pencil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" d="M0 0h24v24H0z" fill="none"/>
   <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
   <path d="M13.5 6.5l4 4" /></svg><span>Capybara’s Blog</span></a></li></ul>
-</nav><div class="sidebar-directory utility-panel"><h2>On this page</h2><nav aria-label="Page sections">
+</nav><div class="sidebar-directory utility-panel page-directory-material"><h2>On this page</h2><nav aria-label="Page sections">
 
 <ol class="page-toc"><li><a href="#about">About</a></li><li><a href="#publications">Publications</a></li><li><a href="#poster">Posters</a></li><li><a href="#service">Academic Service</a></li><li><a href="#contact">Contact</a></li></ol>
 
 </nav>
-</div><div class="sidebar-appearance"><button type="button" class="appearance-button" data-theme-toggle><svg class="ui-icon theme-moon tabler-icon" data-icon="tabler-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+</div><div class="sidebar-appearance"><button type="button" class="appearance-button glass-lens" data-theme-toggle><svg class="ui-icon theme-moon tabler-icon" data-icon="tabler-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" d="M0 0h24v24H0z" fill="none"/>
   <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" /></svg><svg class="ui-icon theme-sun tabler-icon" data-icon="tabler-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" d="M0 0h24v24H0z" fill="none"/>
   <path d="M12 12m-4 0a4 4 0 1 0 8 0a4 4 0 1 0 -8 0" />
   <path d="M3 12h1m8 -9v1m8 8h1m-9 8v1m-6.4 -15.4l.7 .7m12.1 -.7l-.7 .7m0 11.4l.7 .7m-12.1 -.7l-.7 .7" /></svg><span data-theme-label>Dark mode</span></button><input type="checkbox" id="mode-toggle" hidden tabindex="-1" aria-hidden="true"></div></aside>
 
 <main class="main-content" id="main-content">
-<h1 class="visually-hidden">Yihao Wu | PhD Student, UCSB</h1>
 <div class="content-area">
-  
-<section id="about">
-  
-    <h2 id="welcome">Welcome!</h2>
-<p>Greetings from Yihao! I am currently a 3rd-year PhD student in the Department of <a href="https://www.ece.ucsb.edu/">Electrical and Computer Engineering</a> (ECE) at the <a href="https://www.ucsb.edu/">University of California, Santa Barbara</a> (UCSB). I am honored to have my PhD co-advised by <strong>Prof. Luke Theogarajan</strong> from UCSB, and <strong>Prof. Bongjin Kim</strong> from <a href="https://www.kaist.ac.kr/en/">KAIST</a> (Daejeon, Republic of Korea). Before joining UCSB, I earned a Bachelor of Engineering in Electronic Science and Technology and a Bachelor of Management in Information Management and Information Systems from <a href="https://english.bjut.edu.cn/">Beijing University of Technology</a>, as well as a Master of Science in Electrical and Computer Engineering from the <a href="https://www.ufl.edu/">University of Florida</a>.</p>
-<p>My research interests include <strong>digital and mixed-signal in-memory computing</strong>, and <strong>ASIC-based accelerators for Combinatorial Optimization Problems (COPs) and Artificial Intelligence (AI)</strong>.</p>
+  <section id="about" class="research-intro">
+  <h1>Hardware for Optimization &amp; AI.</h1>
+  <p class="research-intro-copy">I&#39;m an ECE PhD student at UC Santa Barbara. I design custom CMOS silicon, from in-memory digital Ising chips to probabilistic computing accelerators.</p>
+  <div class="research-actions">
+    <a id="research-timeline" class="research-timeline-link glass-lens" href="/research-timeline/"><span aria-hidden="true">→</span> Research timeline</a>
+    <details class="bio-details">
+      <summary class="bio-toggle page-disclosure glass-lens"><span class="disclosure-mark" aria-hidden="true"></span>More about me</summary>
+      <p>I am currently a third-year PhD student in the Department of <a href="https://www.ece.ucsb.edu/">Electrical and Computer Engineering</a> (ECE) at the <a href="https://www.ucsb.edu/">University of California, Santa Barbara</a> (UCSB). I am honored to have my PhD co-advised by <strong>Prof. Luke Theogarajan</strong> from UCSB, and <strong>Prof. Bongjin Kim</strong> from <a href="https://www.kaist.ac.kr/en/">KAIST</a> (Daejeon, Republic of Korea).</p>
+<p>Before joining UCSB, I earned a Bachelor of Engineering in Electronic Science and Technology and a Bachelor of Management in Information Management and Information Systems from <a href="https://english.bjut.edu.cn/">Beijing University of Technology</a>, as well as a Master of Science in Electrical and Computer Engineering from the <a href="https://www.ufl.edu/">University of Florida</a>.</p>
 <p>Outside of academia, I enjoy playing badminton, swimming, photography, and gaming. One of my dreams is to own a pickup truck (Especially Ford F-150 Raptor) and travel the world with a cat and a capybara by my side.</p>
 
-  
+    </details>
+  </div>
 </section>
 
-<details class="inline-toc"><summary>On this page</summary><nav aria-label="Page sections">
-
-<ol class="page-toc"><li><a href="#about">About</a></li><li><a href="#publications">Publications</a></li><li><a href="#poster">Posters</a></li><li><a href="#service">Academic Service</a></li><li><a href="#contact">Contact</a></li></ol>
-
-</nav>
-</details>
 <div class="publications-section" id="publications">
-  <h2>Publications</h2>
-  <div class="home-tools-slot"></div>
+  <div class="publications-heading">
+    <h2>Publications</h2>
+    <div class="home-tools-slot"></div>
+  </div>
+  
 <div class="publication-grid">
 
 
@@ -191,10 +211,6 @@
 
 
 
-
-
-
-
   
 
 
@@ -206,34 +222,19 @@
 
 
 
-<section
-  id='publication_a-cmos-probabilistic-computing-chip-with-hardware-aware-learning'
-  class='publication-card clickable-card'
-  data-pub-type="journal"
-  data-pub-type-label="Journal"
-  data-pub-topics="Ising Machines"
-  data-pub-source="JxCDC&#39;26"
-  
-    tabindex="0"
-    role="link"
-    aria-label='Open publication page: A CMOS Probabilistic Computing Chip with Hardware-Aware Learning'
-    onclick="window.open('https:\/\/ieeexplore.ieee.org\/abstract\/document\/11503224', '_blank', 'noopener');"
-    onkeydown="if(event.target===this && (event.key==='Enter' || event.key===' ')){ event.preventDefault(); window.open('https:\/\/ieeexplore.ieee.org\/abstract\/document\/11503224', '_blank', 'noopener'); }"
-  
->
-  <div class="pub-card-header"><div class="pub-card-meta"><div class="card-type-group">
-<span class="card-index">1</span><span class="meta-pill publication-type-pill type-journal"><span>Journal</span><span class="publication-type-icon" aria-hidden="true"></span></span></div>
-<a class="pub-tag source" href="https://ieeexplore.ieee.org/xpl/RecentIssue.jsp?punumber=6570653" target="_blank" rel="noopener" onclick="event.stopPropagation();">JxCDC&#39;26</a>
-</div>
-<a class="pub-tag link" aria-label="Read PDF: A CMOS Probabilistic Computing Chip with Hardware-Aware Learning" href="/files/papers/A_CMOS_Probabilistic_Computing_Chip_with_Hardware-Aware_Learning.pdf" target="_blank" rel="noopener" onclick="event.stopPropagation();"><span class="pub-pdf-icon" aria-hidden="true"></span><span>PDF</span></a>
-</div>
-<h3>A CMOS Probabilistic Computing Chip with Hardware-Aware Learning</h3><p class="pub-authors">Jinesh Jhonsa, William Whitehead, <strong><ins>Yihao Wu</ins></strong>, David McCarthy, Shuvro Chowdhury, Kerem Y Camsari, Luke Theogarajan</p>
 
-</section>
+<article id="publication_a-cmos-probabilistic-computing-chip-with-hardware-aware-learning" class="publication-card"
+  data-pub-type="journal" data-pub-type-label="Journal"
+  data-pub-topics="Ising Machines" data-pub-source="JxCDC&#39;26">
+  <h3 id="publication_a-cmos-probabilistic-computing-chip-with-hardware-aware-learning-title">A CMOS Probabilistic Computing Chip with Hardware-Aware Learning</h3>
+  <a class="publication-card-link" href="https://ieeexplore.ieee.org/abstract/document/11503224" target="_blank" rel="noopener" aria-labelledby="publication_a-cmos-probabilistic-computing-chip-with-hardware-aware-learning-title"></a>
+  <p class="pub-authors">Jinesh Jhonsa, William Whitehead, <strong><ins>Yihao Wu</ins></strong>, David McCarthy, Shuvro Chowdhury, Kerem Y Camsari, Luke Theogarajan</p>
+  <div class="pub-card-header">
+    <a class="pub-tag source" href="https://ieeexplore.ieee.org/xpl/RecentIssue.jsp?punumber=6570653" target="_blank" rel="noopener">IEEE JxCDC &#39;26</a>
+    <a class="pub-tag link" aria-label="Read PDF: A CMOS Probabilistic Computing Chip with Hardware-Aware Learning" href="/files/papers/A_CMOS_Probabilistic_Computing_Chip_with_Hardware-Aware_Learning.pdf" target="_blank" rel="noopener"><span class="pub-pdf-icon" aria-hidden="true"></span><span>PDF</span></a>
+  </div>
 
-
-
-
+</article>
 
 
 
@@ -255,34 +256,19 @@
 
 
 
-<section
-  id='publication_cobi-a-degree-of-56-column-bipartite-densely-connected-digital-ising-chip-with-8b-spin-coefficients'
-  class='publication-card clickable-card'
-  data-pub-type="conference"
-  data-pub-type-label="Conference"
-  data-pub-topics="Ising Machines"
-  data-pub-source="ISSCC&#39;26"
-  
-    tabindex="0"
-    role="link"
-    aria-label='Open publication page: COBI: A Degree-of-56 Column-Bipartite Densely Connected  Digital Ising Chip with 8b Spin Coefficients'
-    onclick="window.open('https:\/\/ieeexplore.ieee.org\/abstract\/document\/11409141', '_blank', 'noopener');"
-    onkeydown="if(event.target===this && (event.key==='Enter' || event.key===' ')){ event.preventDefault(); window.open('https:\/\/ieeexplore.ieee.org\/abstract\/document\/11409141', '_blank', 'noopener'); }"
-  
->
-  <div class="pub-card-header"><div class="pub-card-meta"><div class="card-type-group">
-<span class="card-index">2</span><span class="meta-pill publication-type-pill type-conference"><span>Conference</span><span class="publication-type-icon" aria-hidden="true"></span></span></div>
-<a class="pub-tag source" href="https://www.isscc.org/" target="_blank" rel="noopener" onclick="event.stopPropagation();">ISSCC&#39;26</a>
-</div>
-<a class="pub-tag link" aria-label="Read PDF: COBI: A Degree-of-56 Column-Bipartite Densely Connected  Digital Ising Chip with 8b Spin Coefficients" href="/files/papers/10.8_COBI_A_Degree-of-56_Column-Bipartite_Densely_Connected_Digital_Ising_Chip_with_8b_Spin_Coefficients.pdf" target="_blank" rel="noopener" onclick="event.stopPropagation();"><span class="pub-pdf-icon" aria-hidden="true"></span><span>PDF</span></a>
-</div>
-<h3>COBI: A Degree-of-56 Column-Bipartite Densely Connected  Digital Ising Chip with 8b Spin Coefficients</h3><p class="pub-authors"><strong><ins>Yihao Wu</ins></strong>, Jooyoung Bae, Seunghun Shin, Bongjin Kim</p>
 
-</section>
+<article id="publication_cobi-a-degree-of-56-column-bipartite-densely-connected-digital-ising-chip-with-8b-spin-coefficients" class="publication-card"
+  data-pub-type="conference" data-pub-type-label="Conference"
+  data-pub-topics="Ising Machines" data-pub-source="ISSCC&#39;26">
+  <h3 id="publication_cobi-a-degree-of-56-column-bipartite-densely-connected-digital-ising-chip-with-8b-spin-coefficients-title">COBI: A Degree-of-56 Column-Bipartite Densely Connected  Digital Ising Chip with 8b Spin Coefficients</h3>
+  <a class="publication-card-link" href="https://ieeexplore.ieee.org/abstract/document/11409141" target="_blank" rel="noopener" aria-labelledby="publication_cobi-a-degree-of-56-column-bipartite-densely-connected-digital-ising-chip-with-8b-spin-coefficients-title"></a>
+  <p class="pub-authors"><strong><ins>Yihao Wu</ins></strong>, Jooyoung Bae, Seunghun Shin, Bongjin Kim</p>
+  <div class="pub-card-header">
+    <a class="pub-tag source" href="https://www.isscc.org/" target="_blank" rel="noopener">ISSCC &#39;26</a>
+    <a class="pub-tag link" aria-label="Read PDF: COBI: A Degree-of-56 Column-Bipartite Densely Connected  Digital Ising Chip with 8b Spin Coefficients" href="/files/papers/10.8_COBI_A_Degree-of-56_Column-Bipartite_Densely_Connected_Digital_Ising_Chip_with_8b_Spin_Coefficients.pdf" target="_blank" rel="noopener"><span class="pub-pdf-icon" aria-hidden="true"></span><span>PDF</span></a>
+  </div>
 
-
-
-
+</article>
 
 
 
@@ -304,34 +290,19 @@
 
 
 
-<section
-  id='publication_m-zephyr-a-digital-in-memory-ising-chip-with-240-spins-featuring-enhanced-connectivity-based-on-a-modified-3d-zephyr-topology'
-  class='publication-card clickable-card'
-  data-pub-type="conference"
-  data-pub-type-label="Conference"
-  data-pub-topics="Ising Machines"
-  data-pub-source="VLSI&#39;25"
-  
-    tabindex="0"
-    role="link"
-    aria-label='Open publication page: m-Zephyr: A Digital In-Memory Ising Chip with 240 Spins Featuring Enhanced Connectivity Based on a Modified 3D Zephyr Topology'
-    onclick="window.open('https:\/\/ieeexplore.ieee.org\/abstract\/document\/11075071', '_blank', 'noopener');"
-    onkeydown="if(event.target===this && (event.key==='Enter' || event.key===' ')){ event.preventDefault(); window.open('https:\/\/ieeexplore.ieee.org\/abstract\/document\/11075071', '_blank', 'noopener'); }"
-  
->
-  <div class="pub-card-header"><div class="pub-card-meta"><div class="card-type-group">
-<span class="card-index">3</span><span class="meta-pill publication-type-pill type-conference"><span>Conference</span><span class="publication-type-icon" aria-hidden="true"></span></span></div>
-<a class="pub-tag source" href="https://www.vlsisymposium.org/" target="_blank" rel="noopener" onclick="event.stopPropagation();">VLSI&#39;25</a>
-</div>
-<a class="pub-tag link" aria-label="Read PDF: m-Zephyr: A Digital In-Memory Ising Chip with 240 Spins Featuring Enhanced Connectivity Based on a Modified 3D Zephyr Topology" href="/files/papers/m-Zephyr_A_Digital_In-Memory_Ising_Chip_with_240_Spins_Featuring_Enhanced_Connectivity_Based_on_a_Modified_3D_Zephyr_Topology.pdf" target="_blank" rel="noopener" onclick="event.stopPropagation();"><span class="pub-pdf-icon" aria-hidden="true"></span><span>PDF</span></a>
-</div>
-<h3>m-Zephyr: A Digital In-Memory Ising Chip with 240 Spins Featuring Enhanced Connectivity Based on a Modified 3D Zephyr Topology</h3><p class="pub-authors"><strong><ins>Yihao Wu</ins></strong>, Jooyoung Bae, Chaeyun Shim, Bongjin Kim</p>
 
-</section>
+<article id="publication_m-zephyr-a-digital-in-memory-ising-chip-with-240-spins-featuring-enhanced-connectivity-based-on-a-modified-3d-zephyr-topology" class="publication-card"
+  data-pub-type="conference" data-pub-type-label="Conference"
+  data-pub-topics="Ising Machines" data-pub-source="VLSI&#39;25">
+  <h3 id="publication_m-zephyr-a-digital-in-memory-ising-chip-with-240-spins-featuring-enhanced-connectivity-based-on-a-modified-3d-zephyr-topology-title">m-Zephyr: A Digital In-Memory Ising Chip with 240 Spins Featuring Enhanced Connectivity Based on a Modified 3D Zephyr Topology</h3>
+  <a class="publication-card-link" href="https://ieeexplore.ieee.org/abstract/document/11075071" target="_blank" rel="noopener" aria-labelledby="publication_m-zephyr-a-digital-in-memory-ising-chip-with-240-spins-featuring-enhanced-connectivity-based-on-a-modified-3d-zephyr-topology-title"></a>
+  <p class="pub-authors"><strong><ins>Yihao Wu</ins></strong>, Jooyoung Bae, Chaeyun Shim, Bongjin Kim</p>
+  <div class="pub-card-header">
+    <a class="pub-tag source" href="https://www.vlsisymposium.org/" target="_blank" rel="noopener">VLSI &#39;25</a>
+    <a class="pub-tag link" aria-label="Read PDF: m-Zephyr: A Digital In-Memory Ising Chip with 240 Spins Featuring Enhanced Connectivity Based on a Modified 3D Zephyr Topology" href="/files/papers/m-Zephyr_A_Digital_In-Memory_Ising_Chip_with_240_Spins_Featuring_Enhanced_Connectivity_Based_on_a_Modified_3D_Zephyr_Topology.pdf" target="_blank" rel="noopener"><span class="pub-pdf-icon" aria-hidden="true"></span><span>PDF</span></a>
+  </div>
 
-
-
-
+</article>
 
 
 
@@ -353,34 +324,19 @@
 
 
 
-<section
-  id='publication_quantized-context-based-lif-neurons-for-recurrent-spiking-neural-networks-in-45nm'
-  class='publication-card clickable-card'
-  data-pub-type="conference"
-  data-pub-type-label="Conference"
-  data-pub-topics="AI Hardware"
-  data-pub-source="NICE&#39;24"
-  
-    tabindex="0"
-    role="link"
-    aria-label='Open publication page: Quantized Context Based LIF Neurons for Recurrent Spiking Neural Networks in 45nm'
-    onclick="window.open('https:\/\/ieeexplore.ieee.org\/abstract\/document\/10548306', '_blank', 'noopener');"
-    onkeydown="if(event.target===this && (event.key==='Enter' || event.key===' ')){ event.preventDefault(); window.open('https:\/\/ieeexplore.ieee.org\/abstract\/document\/10548306', '_blank', 'noopener'); }"
-  
->
-  <div class="pub-card-header"><div class="pub-card-meta"><div class="card-type-group">
-<span class="card-index">4</span><span class="meta-pill publication-type-pill type-conference"><span>Conference</span><span class="publication-type-icon" aria-hidden="true"></span></span></div>
-<a class="pub-tag source" href="https://niceworkshop.org/" target="_blank" rel="noopener" onclick="event.stopPropagation();">NICE&#39;24</a>
-</div>
-<a class="pub-tag link" aria-label="Read PDF: Quantized Context Based LIF Neurons for Recurrent Spiking Neural Networks in 45nm" href="/files/papers/Quantized_Context_Based_LIF_Neurons_for_Recurrent_Spiking_Neural_Networks_in_45nm.pdf" target="_blank" rel="noopener" onclick="event.stopPropagation();"><span class="pub-pdf-icon" aria-hidden="true"></span><span>PDF</span></a>
-</div>
-<h3>Quantized Context Based LIF Neurons for Recurrent Spiking Neural Networks in 45nm</h3><p class="pub-authors">Sai Sukruth Bezugam*, <strong><ins>Yihao Wu*</ins></strong>, JaeBum Yoo*, Dmitri Strukov, Bongjin Kim (*equal contribution)</p>
 
-</section>
+<article id="publication_quantized-context-based-lif-neurons-for-recurrent-spiking-neural-networks-in-45nm" class="publication-card"
+  data-pub-type="conference" data-pub-type-label="Conference"
+  data-pub-topics="AI Hardware" data-pub-source="NICE&#39;24">
+  <h3 id="publication_quantized-context-based-lif-neurons-for-recurrent-spiking-neural-networks-in-45nm-title">Quantized Context Based LIF Neurons for Recurrent Spiking Neural Networks in 45nm</h3>
+  <a class="publication-card-link" href="https://ieeexplore.ieee.org/abstract/document/10548306" target="_blank" rel="noopener" aria-labelledby="publication_quantized-context-based-lif-neurons-for-recurrent-spiking-neural-networks-in-45nm-title"></a>
+  <p class="pub-authors">Sai Sukruth Bezugam*, <strong><ins>Yihao Wu*</ins></strong>, JaeBum Yoo*, Dmitri Strukov, Bongjin Kim (*equal contribution)</p>
+  <div class="pub-card-header">
+    <a class="pub-tag source" href="https://niceworkshop.org/" target="_blank" rel="noopener">NICE &#39;24</a>
+    <a class="pub-tag link" aria-label="Read PDF: Quantized Context Based LIF Neurons for Recurrent Spiking Neural Networks in 45nm" href="/files/papers/Quantized_Context_Based_LIF_Neurons_for_Recurrent_Spiking_Neural_Networks_in_45nm.pdf" target="_blank" rel="noopener"><span class="pub-pdf-icon" aria-hidden="true"></span><span>PDF</span></a>
+  </div>
 
-
-
-
+</article>
 
 
 
@@ -402,34 +358,19 @@
 
 
 
-<section
-  id='publication_micromachined-thin-film-ceramic-pzt-multimode-resonant-temperature-sensor'
-  class='publication-card clickable-card'
-  data-pub-type="journal"
-  data-pub-type-label="Journal"
-  data-pub-topics="MEMS Sensors"
-  data-pub-source="IEEE Sensors Journal&#39;24"
-  
-    tabindex="0"
-    role="link"
-    aria-label='Open publication page: Micromachined Thin Film Ceramic PZT Multimode Resonant Temperature Sensor'
-    onclick="window.open('https:\/\/ieeexplore.ieee.org\/abstract\/document\/10184202', '_blank', 'noopener');"
-    onkeydown="if(event.target===this && (event.key==='Enter' || event.key===' ')){ event.preventDefault(); window.open('https:\/\/ieeexplore.ieee.org\/abstract\/document\/10184202', '_blank', 'noopener'); }"
-  
->
-  <div class="pub-card-header"><div class="pub-card-meta"><div class="card-type-group">
-<span class="card-index">5</span><span class="meta-pill publication-type-pill type-journal"><span>Journal</span><span class="publication-type-icon" aria-hidden="true"></span></span></div>
-<a class="pub-tag source" href="https://ieee-sensors.org/ieee-sensors-journal/" target="_blank" rel="noopener" onclick="event.stopPropagation();">IEEE Sensors Journal&#39;24</a>
-</div>
-<a class="pub-tag link" aria-label="Read PDF: Micromachined Thin Film Ceramic PZT Multimode Resonant Temperature Sensor" href="/files/papers/Micromachined_Thin_Film_Ceramic_PZT_Multimode_Resonant_Temperature_Sensor.pdf" target="_blank" rel="noopener" onclick="event.stopPropagation();"><span class="pub-pdf-icon" aria-hidden="true"></span><span>PDF</span></a>
-</div>
-<h3>Micromachined Thin Film Ceramic PZT Multimode Resonant Temperature Sensor</h3><p class="pub-authors">Wen Sui, Tahmid Kaisar, Haoran Wang, <strong><ins>Yihao Wu</ins></strong>, Jaesung Lee, Huikai Xie, Philip Feng</p>
 
-</section>
+<article id="publication_micromachined-thin-film-ceramic-pzt-multimode-resonant-temperature-sensor" class="publication-card"
+  data-pub-type="journal" data-pub-type-label="Journal"
+  data-pub-topics="MEMS Sensors" data-pub-source="IEEE Sensors Journal&#39;24">
+  <h3 id="publication_micromachined-thin-film-ceramic-pzt-multimode-resonant-temperature-sensor-title">Micromachined Thin Film Ceramic PZT Multimode Resonant Temperature Sensor</h3>
+  <a class="publication-card-link" href="https://ieeexplore.ieee.org/abstract/document/10184202" target="_blank" rel="noopener" aria-labelledby="publication_micromachined-thin-film-ceramic-pzt-multimode-resonant-temperature-sensor-title"></a>
+  <p class="pub-authors">Wen Sui, Tahmid Kaisar, Haoran Wang, <strong><ins>Yihao Wu</ins></strong>, Jaesung Lee, Huikai Xie, Philip Feng</p>
+  <div class="pub-card-header">
+    <a class="pub-tag source" href="https://ieee-sensors.org/ieee-sensors-journal/" target="_blank" rel="noopener">IEEE Sensors Journal &#39;24</a>
+    <a class="pub-tag link" aria-label="Read PDF: Micromachined Thin Film Ceramic PZT Multimode Resonant Temperature Sensor" href="/files/papers/Micromachined_Thin_Film_Ceramic_PZT_Multimode_Resonant_Temperature_Sensor.pdf" target="_blank" rel="noopener"><span class="pub-pdf-icon" aria-hidden="true"></span><span>PDF</span></a>
+  </div>
 
-
-
-
+</article>
 
 
 
@@ -451,30 +392,19 @@
 
 
 
-<section
-  id='publication_thin-film-pzt-multimode-resonant-mems-temperature-sensor'
-  class='publication-card clickable-card'
-  data-pub-type="conference"
-  data-pub-type-label="Conference"
-  data-pub-topics="MEMS Sensors"
-  data-pub-source="SENSORS&#39;22"
-  
-    tabindex="0"
-    role="link"
-    aria-label='Open publication page: Thin Film PZT Multimode Resonant MEMS Temperature Sensor'
-    onclick="window.open('https:\/\/ieeexplore.ieee.org\/abstract\/document\/9967330', '_blank', 'noopener');"
-    onkeydown="if(event.target===this && (event.key==='Enter' || event.key===' ')){ event.preventDefault(); window.open('https:\/\/ieeexplore.ieee.org\/abstract\/document\/9967330', '_blank', 'noopener'); }"
-  
->
-  <div class="pub-card-header"><div class="pub-card-meta"><div class="card-type-group">
-<span class="card-index">6</span><span class="meta-pill publication-type-pill type-conference"><span>Conference</span><span class="publication-type-icon" aria-hidden="true"></span></span></div>
-<a class="pub-tag source" href="https://ieee-sensorsconference.org/" target="_blank" rel="noopener" onclick="event.stopPropagation();">SENSORS&#39;22</a>
-</div>
-<a class="pub-tag link" aria-label="Read PDF: Thin Film PZT Multimode Resonant MEMS Temperature Sensor" href="/files/papers/Thin_Film_PZT_Multimode_Resonant_MEMS_Temperature_Sensor.pdf" target="_blank" rel="noopener" onclick="event.stopPropagation();"><span class="pub-pdf-icon" aria-hidden="true"></span><span>PDF</span></a>
-</div>
-<h3>Thin Film PZT Multimode Resonant MEMS Temperature Sensor</h3><p class="pub-authors">Wen Sui, Tahmid Kaisar, Haoran Wang, <strong><ins>Yihao Wu</ins></strong>, Jaesung Lee, Huikai Xie, Philip Feng</p>
 
-</section>
+<article id="publication_thin-film-pzt-multimode-resonant-mems-temperature-sensor" class="publication-card"
+  data-pub-type="conference" data-pub-type-label="Conference"
+  data-pub-topics="MEMS Sensors" data-pub-source="SENSORS&#39;22">
+  <h3 id="publication_thin-film-pzt-multimode-resonant-mems-temperature-sensor-title">Thin Film PZT Multimode Resonant MEMS Temperature Sensor</h3>
+  <a class="publication-card-link" href="https://ieeexplore.ieee.org/abstract/document/9967330" target="_blank" rel="noopener" aria-labelledby="publication_thin-film-pzt-multimode-resonant-mems-temperature-sensor-title"></a>
+  <p class="pub-authors">Wen Sui, Tahmid Kaisar, Haoran Wang, <strong><ins>Yihao Wu</ins></strong>, Jaesung Lee, Huikai Xie, Philip Feng</p>
+  <div class="pub-card-header">
+    <a class="pub-tag source" href="https://ieee-sensorsconference.org/" target="_blank" rel="noopener">SENSORS &#39;22</a>
+    <a class="pub-tag link" aria-label="Read PDF: Thin Film PZT Multimode Resonant MEMS Temperature Sensor" href="/files/papers/Thin_Film_PZT_Multimode_Resonant_MEMS_Temperature_Sensor.pdf" target="_blank" rel="noopener"><span class="pub-pdf-icon" aria-hidden="true"></span><span>PDF</span></a>
+  </div>
+
+</article>
 
 
 </div>
@@ -486,24 +416,26 @@
   
 <div class="poster-grid">
 
+<article id="poster_m-zephyr-a-digital-in-memory-ising-chip-with-240-spins-with-improved-connectivity-with-a-modified-zephyr-topology" class="poster-card">
+  <h3>m-Zephyr: a Digital In-Memory Ising Chip with 240 Spins with Improved Connectivity with a Modified Zephyr Topology</h3>
+  <p class="pub-authors"><strong><ins>Yihao Wu</ins></strong>, Jooyoung Bae, Chaeyun Shim, Bongjin Kim</p>
+  <div class="pub-card-header">
+    <a class="pub-tag source" href="https://www.isscc.org/student-research-preview">ISSCC &#39;25 SRP</a>
+    
+  </div>
 
-<section id="poster_m-zephyr-a-digital-in-memory-ising-chip-with-240-spins-with-improved-connectivity-with-a-modified-zephyr-topology" class="poster-card">
-<div class="pub-card-header"><div class="pub-card-meta"><div class="card-type-group"><span class="card-index">1</span><span class="meta-pill publication-type-pill type-poster"><span>Poster</span><span class="publication-type-icon" aria-hidden="true"></span></span></div>
-<a class="pub-tag source" href="https://www.isscc.org/student-research-preview">ISSCC&#39;25 SRP</a></div>
-</div>
-<h3>m-Zephyr: a Digital In-Memory Ising Chip with 240 Spins with Improved Connectivity with a Modified Zephyr Topology</h3><p class="pub-authors"><strong><ins>Yihao Wu</ins></strong>, Jooyoung Bae, Chaeyun Shim, Bongjin Kim</p>
-
-</section>
+</article>
 
 
+<article id="poster_low-cost-human-posture-monitoring-system-based-on-infrared-array-sensor" class="poster-card">
+  <h3>Low-cost human posture monitoring system based on infrared array sensor</h3>
+  <p class="pub-authors"><strong><ins>Yihao Wu</ins></strong>, Tahmid Kaisar, Hui Zhang, Philip X.-L. Feng</p>
+  <div class="pub-card-header">
+    <a class="pub-tag source" href="https://www.eng.ufl.edu/nimet/events/nanoday/">Nano Day &#39;22</a>
+    
+  </div>
 
-<section id="poster_low-cost-human-posture-monitoring-system-based-on-infrared-array-sensor" class="poster-card">
-<div class="pub-card-header"><div class="pub-card-meta"><div class="card-type-group"><span class="card-index">2</span><span class="meta-pill publication-type-pill type-poster"><span>Poster</span><span class="publication-type-icon" aria-hidden="true"></span></span></div>
-<a class="pub-tag source" href="https://www.eng.ufl.edu/nimet/events/nanoday/">Nano Day&#39;22</a></div>
-</div>
-<h3>Low-cost human posture monitoring system based on infrared array sensor</h3><p class="pub-authors"><strong><ins>Yihao Wu</ins></strong>, Tahmid Kaisar, Hui Zhang, Philip X.-L. Feng</p>
-
-</section>
+</article>
 
 
 </div>
@@ -536,12 +468,47 @@
 
 
 </div>
+
+</main>
+
+
+  
+  
+<aside class="home-discovery" aria-label="Research updates and featured silicon">
+  <section class="discovery-card" aria-labelledby="recent-updates-heading">
+    <h2 id="recent-updates-heading">Recent Updates</h2>
+    <ul class="research-updates">
+  <li><time datetime="2026-11">2026.11</time><span>Served as a reviewer for <strong>ISCAS ’27</strong>.</span></li>
+
+  <li><time datetime="2026-06">2026.06</time><span>Our paper on a <strong>CMOS probabilistic computing chip</strong> was published in <strong>IEEE JxCDC</strong>.</span></li>
+
+  <li><time datetime="2026-05">2026.05</time><span>Received the <strong>Bo Hu Research Accelerator Award</strong> from UCSB!</span></li>
+
+  <li><time datetime="2026-05">2026.05</time><span>Served as a reviewer for <strong>IEEE TCAS-I</strong>.</span></li>
+
+</ul>
+    <a class="view-all-updates" href="/news/">View all updates <span aria-hidden="true">→</span></a>
+  </section>
+  <section class="discovery-card featured-silicon" aria-labelledby="featured-silicon-heading">
+    <h2 id="featured-silicon-heading">Featured Silicon</h2>
+    
+    
+    
+      
+      
+      <div class="featured-silicon-visual" style="aspect-ratio: 1444 / 800"><img src="/images/cobi-die.webp" alt="COBI digital Ising chip die photograph" decoding="async"></div>
+      <div class="featured-silicon-title"><h3>COBI</h3><span class="silicon-venue">ISSCC ’26</span></div>
+      <p>Degree-of-56 column-bipartite densely connected digital Ising chip with 8b spin coefficients.</p>
+
+      <ul class="silicon-specs" aria-label="Chip specifications"><li>TSMC 65nm</li><li>Ising Machine</li></ul>
+      <a class="featured-paper-link" href="/files/papers/10.8_COBI_A_Degree-of-56_Column-Bipartite_Densely_Connected_Digital_Ising_Chip_with_8b_Spin_Coefficients.pdf">View paper <span aria-hidden="true">→</span></a>
+    
+  </section>
+</aside>
+
 <footer>
   <p>Copyright © 2026 Yihao Wu | PhD Student, UCSB. All Rights Reserved.</p>
 </footer>
-
-</main>
-<aside class="right-rail" aria-label="Publication search and filters"><div class="home-tools-rail-slot"></div></aside>
 
 </div>
 <script>
@@ -549,16 +516,20 @@ window.WYH_SITE_DATA = window.WYH_SITE_DATA || {};
 window.WYH_SITE_DATA.timelineItems = [{"description":"Built a solid foundation in integrated-circuit design, chip testing, PCB prototyping, and hardware validation.","tags":["IC Design","Testing"],"title":"IC Design Foundation","year":"2023"},{"description":"Shifted toward domain-specific computing hardware, with two TSMC 65nm chips taped out for optimization and non-von-Neumann computing.","tags":["Tapeout","Hardware"],"title":"Computational Hardware","year":"2024"},{"description":"Developed m-Zephyr, a densely connected Ising-machine architecture aimed at reducing mapping overhead for practical optimization problems.","tags":["m-Zephyr","VLSI"],"title":"Dense Ising Architecture","year":"2025"},{"description":"Advanced COBI toward more application-oriented Ising hardware, focusing on dense connectivity, efficient mapping, and real-world problem structures.","tags":["COBI","ISSCC"],"title":"COBI and Practical Mapping","year":"2026"},{"current":true,"description":"Exploring beyond-Ising computing fabrics, including predictive coding, complex industrial systems, and sensor-compute integration.","tags":["Predictive Coding","Sensing"],"title":"Beyond Ising Computing","year":"Now"}];
 </script>
 
-<script src="/js/site.3e324a485bba4d160edf44e9d1c787097092797c2a5da7376fde8a91ebf5d78d.js" integrity="sha256-PjJKSFu6TRYO30Tp0ceHCXCSeXwqXac3b96Kkev1140=" defer></script>
-
-<script src="/js/glass.3eca668bbb61be08eb2d25d84bcbb5bc6a543ab9d315ef4da2d557f8a99e58e4.js" integrity="sha256-Pspmi7thvgjrLSXYS8u1vGpUOrnTFe9NotVX&#43;KmeWOQ=" defer></script>
-
-<script src="/js/layout.4190b49b032d529cd796ca0ab61f9c66dfc624963656af52829e41f8f098a506.js" integrity="sha256-QZC0mwMtUpzXlsoKth&#43;cZt/GJJY2Vq9Sgp5B&#43;PCYpQY=" defer></script>
 
 
+<script src="/js/site.06e055431a7891945c774d6d43d5b80db95bbba761359d5ba28decf2b8c8c024.js" integrity="sha256-BuBVQxp4kZRcd01tQ9W4Dblbu6dhNZ1boo3s8rjIwCQ=" defer></script>
+
+<script src="/js/research-home.ab069397dd8155f2a91e279f6b1a0da4b40a125bfaccde83264e7c141a00b88b.js" integrity="sha256-qwaTl92BVfKpHiefaxoNpLQKElv6zN6DJk58FBoAuIs=" defer></script>
+
+<script src="/js/glass.3e4cd87ee81120dac24af3e88a0c590aca1c1c69b90670ce890a130e4b300d42.js" integrity="sha256-PkzYfugRINrCSvPoigxZCsocHGm5BnDOiQoTDkswDUI=" defer></script>
+
+<script src="/js/layout.070d1b4660f0514e8bf248aaf97fb2093c184cd135a2e2cf5339e26fcd676300.js" integrity="sha256-Bw0bRmDwUU6L8kiq&#43;X&#43;yCTwYTNE1ouLPUznib81nYwA=" defer></script>
 
 
-<script src="/js/liquidgl-adapter.f43be280d7d92221c52e1568b74595fb3ac87b4eebe8ff075340cc0331cf1504.js" integrity="sha256-9DvigNfZIiHFLhVot0WV&#43;zrIe07r6P8HU0DMAzHPFQQ=" defer></script>
+
+
+<script src="/js/liquidgl-adapter.db9633b8efa0b9e983605958631e6074bcf04e552d85b9e0738f90eab7ac5f26.js" integrity="sha256-25YzuO&#43;guemDYFlYYx5gdLzwTlUthbngc4&#43;Q6resXyY=" defer></script>
 
 
 </body>

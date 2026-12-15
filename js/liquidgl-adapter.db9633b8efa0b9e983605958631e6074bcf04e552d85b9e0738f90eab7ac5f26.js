@@ -12,23 +12,35 @@ document.addEventListener('DOMContentLoaded', () => {
     return;
   }
 
-  const panels = '.publication-card,.poster-card,.blog-card,.blog-post,.research-timeline,.timeline-card,#service li,.publication-empty,.blog-empty';
+  const discoveryCards = '.home-discovery .discovery-card';
+  const panels = '.publication-card,.poster-card,.blog-card,.blog-post,.research-timeline,.timeline-card,.publication-empty,.blog-empty,' + discoveryCards;
   const overlays = '.ref-topbar';
   const fields = '.search-field,.inline-toc';
-  const controls = '.tag-filter summary,.nav a,.mobile-menu a,.appearance-button,.hamburger,.close-menu,.social-links a,.pub-tag.link,.poster-tag.link,.pub-filter-chip,.tag-option,.text-button,.search-submit,.post-tags a,.timeline-marker-label';
+  const isHome = body.dataset.page === 'home';
+  const directoryLinks = '.page-directory-material .page-toc a';
+  const publicationLinks = '.publication-card > .pub-card-header > .pub-tag:is(.source,.link)';
+  const transparentSidebarLinks = '.sidebar .social-links a,.sidebar .nav a:not([aria-current="page"])';
+  const navigation = '.nav a,.mobile-menu a,.hamburger,.close-menu,.blog-back-link,.inline-post-search,' + directoryLinks;
+  // Keep the same CSS tint on every lens without a second GPU tint behind the hero.
+  const quietControls = '.glass-lens,.post-search .search-field,.post-tags a,.tag-option,.tag-filter summary,.blog-back-link,.inline-post-search,' + directoryLinks + ',' + publicationLinks;
+  const pageControls = '.page-disclosure,.research-timeline-link';
+  const controls = '.tag-filter summary,.appearance-button,.social-links a,.pub-tag.link,.poster-tag.link,.pub-filter-chip,.tag-option,.text-button,.search-submit,.post-tags a,.timeline-marker-label';
   const bareControls = '.right-rail .tag-filter > summary,.timeline-marker-label';
-  const cards = '.publication-card,.poster-card,.blog-card,.timeline-card';
-  const tactileCards = cards + ',#service li';
+  const cards = '.publication-card,.blog-card,.timeline-card';
+  // Informational panels can reflect pointer movement without sinking on press.
+  const hoverCards = cards + ',.poster-card,' + discoveryCards;
+  const homeResearchCards = isHome ? '.publication-card,.poster-card' : null;
   const media = '.blog-cover-link,.profile-home,.ref-brand';
-  const selector = [panels, overlays, fields, controls, media].join(',');
+  const selector = [panels, overlays, fields, controls, media, pageControls, navigation, publicationLinks].join(',');
   const toneRules = [
     ['.nav a,.mobile-menu a,.hamburger,.close-menu,.ref-topbar,.appearance-button', 'navigation'],
-    ['.publication-card[data-pub-type="journal"],.publication-card[data-pub-type="journal"] .pub-tag.link,.pub-filter-chip[data-filter-value="journal"],.pub-filter-chip[data-filter-type="topic"],.research-timeline,.timeline-card,.timeline-marker-label', 'cream'],
-    ['.publication-card[data-pub-type="conference"],.publication-card[data-pub-type="conference"] .pub-tag.link,.pub-filter-chip[data-filter-value="conference"]', 'lavender'],
-    ['.poster-card,.poster-tag.link,.poster-card .pub-tag.link,.blog-card,.blog-post,.post-tags a,.tag-option', 'apricot']
+    ['.blog-card,.publication-card[data-pub-type="journal"],.publication-card[data-pub-type="journal"] .pub-tag,.pub-filter-chip[data-filter-value="journal"],.pub-filter-chip[data-filter-type="topic"],.research-timeline,.timeline-card,.timeline-marker-label', 'cream'],
+    ['.poster-card,.publication-card[data-pub-type="conference"],.publication-card[data-pub-type="conference"] .pub-tag,.pub-filter-chip[data-filter-value="conference"]', 'lavender'],
+    ['.poster-tag.link,.blog-post,.post-tags a,.tag-option', 'apricot']
   ];
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
   const compactCards = window.matchMedia('(max-width: 1439px)');
+  const opaquePanels = window.matchMedia('(prefers-reduced-transparency: reduce), (prefers-contrast: more)');
   const menu = document.getElementById('mobileMenu');
   const observed = new Set();
   const records = new Map();
@@ -40,6 +52,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const releaseDuration = 185;
   let press, recovery, rimTarget, rimTimer, hover, glintFrame = 0, settlingUntil = 0;
   let host, snapshot, libraryPromise, frame, timeout, generation = 0;
+  let scrollTimer = 0, scrollReveal = 0;
+  let highlightedCard, cardIdleTimer = 0;
   let dirty = true, failed = false, pageHidden = false, contextLost = false;
   let captureStyle = '', contextDevice;
   const resizeObserver = window.ResizeObserver ? new ResizeObserver(schedule) : null;
@@ -57,7 +71,7 @@ document.addEventListener('DOMContentLoaded', () => {
       element.removeAttribute('data-liquidgl-card-rim');
     }
     for (const element of current) {
-      if (observed.has(element)) continue;
+      if (observed.has(element) || element.classList.contains('inline-page-directory')) continue;
       const kind = element.matches(overlays) ? 'overlay' :
         element.matches(panels) ? 'panel' : element.matches(fields) ? 'field' :
         element.matches(media) ? 'media' : 'control';
@@ -89,11 +103,16 @@ document.addEventListener('DOMContentLoaded', () => {
     clearRim();
     recovery = null;
     clearHover();
+    clearCardHighlight();
     settlingUntil = 0;
     if (frame) cancelAnimationFrame(frame);
     frame = 0;
     clearTimeout(timeout);
     timeout = 0;
+    clearTimeout(scrollTimer);
+    scrollTimer = 0;
+    if (scrollReveal) cancelAnimationFrame(scrollReveal);
+    scrollReveal = 0;
     for (const pane of panes.splice(0)) {
       releasePane(pane);
       pane.lens?.destroy();
@@ -103,7 +122,7 @@ document.addEventListener('DOMContentLoaded', () => {
     host = snapshot = null;
     captureStyle = '';
     contextDevice = null;
-    root.classList.remove('liquidgl-prototype');
+    root.classList.remove('liquidgl-prototype', 'liquidgl-scrolling');
     state.status = failed ? 'css-fallback' : 'css';
     state.active = 0;
     state.backend = null;
@@ -269,14 +288,20 @@ document.addEventListener('DOMContentLoaded', () => {
     const clipByAncestor = new Map();
     const bodyStyle = getComputedStyle(body);
     const visible = [];
+    const dark = root.classList.contains('dark-mode');
     for (const record of records.values()) {
       const {element, kind} = record;
       // The fixed bar and open menu blur the live page as it scrolls underneath.
       if (kind === 'media' || kind === 'overlay' ||
-          menu?.contains(element) || element.matches(bareControls)) continue;
+          menu?.contains(element) || element.matches(bareControls) || element.matches(discoveryCards) ||
+          element.matches(quietControls) || (isHome && element.matches(homeResearchCards))) continue;
+      // A GPU pane would still paint a dark rectangle behind a transparent CSS link.
+      if (dark && element.matches(transparentSidebarLinks)) continue;
       // A wide card's shader bevel can show a second edge inside the CSS border
       // as its proportions change. Compact cards use one native rounded surface.
-      if (kind === 'panel' && compactCards.matches) continue;
+      if (kind === 'panel' &&
+          (compactCards.matches || (opaquePanels.matches && element.matches('.publication-card,.poster-card,.blog-card,.blog-post')))) continue;
+      if (opaquePanels.matches && element.matches(pageControls)) continue;
       const rect = element.getBoundingClientRect();
       if (rect.width < 10 || rect.height < 10 || rect.bottom <= 0 || rect.top >= height ||
           rect.right <= 0 || rect.left >= width || rect.height > height * 1.3) continue;
@@ -304,9 +329,13 @@ document.addEventListener('DOMContentLoaded', () => {
     if (dirty) scan();
     if (recovery && performance.now() - recovery.started >= releaseDuration) recovery = null;
     if (contextLost) {fail(); return;}
-    if (pageHidden || document.hidden || reduced.matches || failed) return;
+    if (pageHidden || document.hidden || reduced.matches || failed || scrollTimer) return;
     const {visible, baseColor} = measurements();
-    if (!visible.length) {if (host) suspend(); return;}
+    if (!visible.length) {
+      if (host) suspend();
+      else root.classList.remove('liquidgl-scrolling');
+      return;
+    }
     if (!window.liquidGL) {
       if (state.status !== 'loading') {
         state.status = 'loading';
@@ -329,12 +358,39 @@ document.addEventListener('DOMContentLoaded', () => {
       if (!panes[0].lens) startRenderer();
       state.active = panes.filter(pane => pane.ready && pane.record).length;
       if (state.active) state.status = 'active';
+      revealAfterScroll();
       if (settlingUntil > performance.now()) schedule();
     } catch (_) {fail();}
   }
 
   function schedule() {
     if (!frame) frame = requestAnimationFrame(update);
+  }
+
+  function pauseForScroll() {
+    if (pageHidden || document.hidden || reduced.matches || failed) return;
+    if (!scrollTimer) {
+      // Fixed GPU panes otherwise show their previous position during compositor scrolling.
+      root.classList.add('liquidgl-scrolling');
+      clearHover();
+      clearCardHighlight();
+      for (const pane of panes) pane.node.hidden = true;
+    }
+    clearTimeout(scrollTimer);
+    scrollTimer = setTimeout(() => {
+      scrollTimer = 0;
+      schedule();
+    }, 120);
+  }
+
+  function revealAfterScroll() {
+    if (scrollReveal || !root.classList.contains('liquidgl-scrolling')) return;
+    // Paint the current positions before exposing the shared canvas again.
+    panes[0]?.lens?.renderer?.render?.();
+    scrollReveal = requestAnimationFrame(() => {
+      scrollReveal = 0;
+      if (!scrollTimer) root.classList.remove('liquidgl-scrolling');
+    });
   }
 
   function relevantChanges(changes) {
@@ -355,14 +411,40 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  function tactileSurface(target) {
+  function tactileSurface(target, cardSelector = cards) {
     const marker = target.closest?.('.timeline-marker');
     const control = marker?.querySelector('.timeline-marker-label') ||
       target.closest?.('[data-liquidgl-material="control"]');
     if (control) return control.closest('[inert],[disabled],[aria-disabled="true"]') ? null : control;
-    // A text link, PDF button or other nested action only owns its own feedback.
-    if (target.closest?.('a,button,input,select,textarea,summary,label,[role="button"]')) return null;
-    return target.closest?.(tactileCards);
+    // The publication link is the card's hit area. Other nested actions own their feedback.
+    const action = target.closest?.('a,button,input,select,textarea,summary,label,[role="button"]');
+    if (action && !action.matches('.publication-card-link')) return null;
+    return target.closest?.(cardSelector);
+  }
+
+  function researchCardAt(target) {
+    return homeResearchCards && target?.closest?.(homeResearchCards);
+  }
+
+  function clearCardHighlight() {
+    clearTimeout(cardIdleTimer);
+    cardIdleTimer = 0;
+    highlightedCard?.removeAttribute('data-card-highlight');
+    highlightedCard = null;
+  }
+
+  function followCardPointer(event) {
+    if (event.pointerType !== 'mouse' || scrollTimer) return;
+    const card = researchCardAt(event.target);
+    if (card !== highlightedCard) {
+      clearCardHighlight();
+      if (!card) return;
+      highlightedCard = card;
+      card.setAttribute('data-card-highlight', '');
+    }
+    if (!card) return;
+    clearTimeout(cardIdleTimer);
+    cardIdleTimer = setTimeout(clearCardHighlight, 520);
   }
 
   function clearHover() {
@@ -384,8 +466,8 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function moveGlint(event) {
-    if (event.pointerType === 'touch' || reduced.matches) return;
-    const element = tactileSurface(event.target) || null;
+    if (event.pointerType === 'touch' || reduced.matches || scrollTimer) return;
+    const element = tactileSurface(event.target, hoverCards) || null;
     if ((hover?.element || null) !== element) {
       clearHover();
       if (element) element.setAttribute('data-liquidgl-hover', '');
@@ -432,6 +514,10 @@ document.addEventListener('DOMContentLoaded', () => {
       return;
     }
 
+    if (element.matches(navigation)) {
+      element.style.setProperty('--lg-contact-x', x / width * 100 + '%');
+      element.style.setProperty('--lg-contact-y', y / height * 100 + '%');
+    }
     // Project onto the nearest edge of the pill. Keep the glow off its flat face.
     const radius = Math.min(width, height) / 2;
     const centerX = clamp(x, radius, width - radius);
@@ -482,10 +568,14 @@ document.addEventListener('DOMContentLoaded', () => {
     followMotion();
   }
 
-  document.addEventListener('pointermove', moveGlint, {passive: true});
+  document.addEventListener('pointermove', event => {
+    if (homeResearchCards) followCardPointer(event);
+    moveGlint(event);
+  }, {passive: true});
   document.addEventListener('pointerover', moveGlint, {passive: true});
   document.addEventListener('pointerout', event => {
-    if (hover && (!event.relatedTarget || tactileSurface(event.relatedTarget) !== hover.element)) {
+    if (highlightedCard && researchCardAt(event.relatedTarget) !== highlightedCard) clearCardHighlight();
+    if (hover && (!event.relatedTarget || tactileSurface(event.relatedTarget, hoverCards) !== hover.element)) {
       clearHover();
       schedule();
     }
@@ -497,6 +587,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (press && press.pointerId === event.pointerId) finishPress();
   }, {passive: true});
   document.addEventListener('pointercancel', event => {
+    if (event.pointerType === 'mouse') clearCardHighlight();
     if (press && press.pointerId === event.pointerId) finishPress(true);
     if (hover) {clearHover(); schedule();}
   }, {passive: true});
@@ -511,6 +602,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (press && press.key === event.key) finishPress();
   });
   window.addEventListener('blur', () => {
+    clearCardHighlight();
     if (press) finishPress(true);
     if (hover) {clearHover(); schedule();}
   });
@@ -519,9 +611,13 @@ document.addEventListener('DOMContentLoaded', () => {
   observer.observe(root, {attributes: true, attributeFilter: ['class','data-background','data-wallpaper-ready']});
   observer.observe(body, {childList: true, subtree: true, attributes: true, attributeFilter: ['hidden']});
   resizeObserver?.observe(body);
-  document.addEventListener('scroll', schedule, {capture: true, passive: true});
+  document.addEventListener('scroll', pauseForScroll, {capture: true, passive: true});
+  document.addEventListener('wheel', (event) => {
+    if (!event.ctrlKey && (event.deltaX || event.deltaY)) pauseForScroll();
+  }, {capture: true, passive: true});
   window.addEventListener('resize', schedule, {passive: true});
   compactCards.addEventListener('change', schedule);
+  opaquePanels.addEventListener('change', schedule);
   document.addEventListener('visibilitychange', () => document.hidden ? suspend() : schedule());
   reduced.addEventListener('change', () => {suspend(); schedule();});
   window.addEventListener('pagehide', () => {pageHidden = true; suspend();});

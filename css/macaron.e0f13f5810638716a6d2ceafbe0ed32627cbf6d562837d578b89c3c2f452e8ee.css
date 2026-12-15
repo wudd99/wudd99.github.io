@@ -1,117 +1,123 @@
-/* Garden palette: mint navigation / cream journals and topics / lavender conferences / apricot posters.
-   Opaque text colors pair with pastel fills. Glass optics keep existing gestures.
-   This file loads after legacy theme rules and changes no layout or scripts. */
+/* Ocean blue and charcoal surfaces with warm amber interaction accents. */
 html:not(.dark-mode), html body:not(.dark-mode) {
-  --bg-main: #f8faf7;
-  --bg-soft: #fffdfc;
-  --card-bg: #fffdfc;
-  --card-bg-soft: #f1f5ef;
-  --text-main: #343a37;
-  --text-heading: #303833;
-  --text-muted: #626b64;
-  --text-subtle: #687168;
-  --border-soft: #e3e7df;
-  --border-strong: #bcc9bc;
-  --primary: #5e5777;
-  --primary-strong: #514a68;
-  --primary-soft: rgba(102,81,126,.07);
-  --primary-soft-hover: rgba(102,81,126,.12);
-  --primary-border-soft: rgba(102,81,126,.17);
-  --primary-border-hover: rgba(102,81,126,.28);
-  --glass-panel: rgba(255,253,252,.60);
-  --glass-inset: rgba(255,253,252,.22);
-  --glass-thin: rgba(248,250,247,.55);
-  --glass-thick: rgba(255,253,252,.94);
-  --glass-light: rgba(255,253,252,.54);
-  --glass-edge: rgba(145,135,157,.22);
-  --glass-highlight: rgba(255,255,246,.82);
-  --glass-shadow: rgba(45,60,50,.08);
-  --glass-fallback: #fffdfc;
+  --bg-main: #eaf1f6;
+  --bg-soft: #f8fafc;
+  --card-bg: #f8fafc;
+  --card-bg-soft: #e8f0f5;
+  --text-main: #26343f;
+  --text-heading: #183448;
+  --text-muted: #465763;
+  --text-subtle: #4a5d69;
+  --border-soft: #cedbe3;
+  --border-strong: #a6bdcb;
+  --primary: #23577a;
+  --primary-strong: #1b4563;
+  --primary-soft: rgba(35,87,122,.08);
+  --primary-soft-hover: rgba(35,87,122,.14);
+  --primary-border-soft: rgba(35,87,122,.18);
+  --primary-border-hover: rgba(35,87,122,.28);
+  --glass-panel: rgba(248,250,252,.65);
+  --glass-inset: rgba(232,240,245,.25);
+  --glass-thin: rgba(234,241,246,.55);
+  --glass-thick: rgba(248,250,252,.94);
+  --glass-light: rgba(248,250,252,.54);
+  --glass-edge: rgba(98,134,155,.23);
+  --glass-highlight: rgba(255,255,255,.82);
+  --glass-shadow: rgba(22,48,66,.12);
+  --glass-fallback: #f8fafc;
   --active-filter-bg: var(--cream-filter-selected);
   --active-filter-press-bg: var(--cream-filter-pressed);
   --active-filter-color: var(--cream-filter-ink);
-  --spotlight-core: rgba(232,226,245,.07);
-  --spotlight-inner: rgba(249,229,217,.035);
-  --spotlight-outer: rgba(248,239,207,.01);
-  --macaron-white: rgba(255,255,244,.85);
+  --spotlight-core: rgba(199,221,236,.08);
+  --spotlight-inner: rgba(190,216,233,.035);
+  --spotlight-outer: rgba(224,177,101,.012);
+  --macaron-white: rgba(255,250,240,.85);
   --band-opacity: .58;
   --band-shadow-alpha: .14;
-  --recess-rgb: 38,52,43;
+  --recess-rgb: 29,51,67;
   --recess-alpha: .24;
   --rim-core-alpha: .66;
   --rim-secondary-alpha: .5;
-  --mint-surface: #ddefe5;
-  --mint-ink: #39654f;
-  --mint-border: #b5d5c1;
-  --mint-rgb: 139,192,165;
-  --lavender-surface: #e8e2f5;
-  --lavender-ink: #66517e;
-  --lavender-border: #cfc0e4;
-  --lavender-rgb: 183,160,213;
-  --apricot-surface: #f9e5d9;
-  --apricot-ink: #87573e;
-  --apricot-border: #e6c4af;
-  --apricot-rgb: 221,174,145;
-  --cream-surface: #f8efcf;
-  --cream-ink: #776121;
-  --cream-border: #dfd099;
-  --cream-rgb: 220,198,126;
+  --mint-surface: #dbeaf3;
+  --mint-ink: #254f6b;
+  --mint-border: #a6c2d5;
+  --mint-rgb: 116,164,193;
+  --lavender-surface: #dae7ef;
+  --lavender-ink: #30536a;
+  --lavender-border: #a9c0d0;
+  --lavender-rgb: 113,151,178;
+  --apricot-surface: #e6ecf0;
+  --apricot-ink: #435360;
+  --apricot-border: #b9c7d1;
+  --apricot-rgb: 138,156,171;
+  --cream-surface: #e3ebf0;
+  --cream-ink: #3f5666;
+  --cream-border: #b7c9d5;
+  --cream-rgb: 129,153,170;
+  --active-accent-surface: #f1dfc0;
+  --active-accent-ink: #67441e;
+  --active-accent-border: #bc8b4b;
+  --active-accent-light: #a46c2f;
 }
 html.dark-mode, html body.dark-mode {
-  --bg-main: #262a29;
-  --bg-soft: #313736;
-  --card-bg: #313736;
-  --card-bg-soft: #39413c;
-  --text-main: #e3e9e4;
-  --text-heading: #e3e9e4;
-  --text-muted: #b5c1b8;
-  --text-subtle: #b0beb4;
-  --border-soft: #414b45;
-  --border-strong: #65796a;
-  --primary: #cabde2;
-  --primary-strong: #dbd0ec;
-  --primary-soft: rgba(211,195,233,.08);
-  --primary-soft-hover: rgba(211,195,233,.14);
-  --primary-border-soft: rgba(211,195,233,.18);
-  --primary-border-hover: rgba(211,195,233,.30);
-  --glass-panel: rgba(49,55,54,.74);
-  --glass-inset: rgba(181,193,184,.04);
-  --glass-thin: rgba(38,42,41,.65);
-  --glass-thick: rgba(49,55,54,.95);
-  --glass-light: rgba(49,55,54,.72);
-  --glass-edge: rgba(211,195,233,.18);
-  --glass-highlight: rgba(238,242,225,.15);
-  --glass-shadow: rgba(6,12,9,.24);
-  --glass-fallback: #313736;
+  --bg-main: #1c2228;
+  --bg-soft: #272f36;
+  --card-bg: #272f36;
+  --card-bg-soft: #303b44;
+  --text-main: #e1e9ef;
+  --text-heading: #edf3f7;
+  --text-muted: #becbd5;
+  --text-subtle: #b3c3ce;
+  --border-soft: #3e4a54;
+  --border-strong: #566775;
+  --primary: #a5c9e2;
+  --primary-strong: #c2ddef;
+  --primary-soft: rgba(165,201,226,.08);
+  --primary-soft-hover: rgba(165,201,226,.14);
+  --primary-border-soft: rgba(165,201,226,.18);
+  --primary-border-hover: rgba(165,201,226,.30);
+  --glass-panel: rgba(39,47,54,.74);
+  --glass-inset: rgba(209,224,235,.05);
+  --glass-thin: rgba(28,34,40,.65);
+  --glass-thick: rgba(39,47,54,.95);
+  --glass-light: rgba(39,47,54,.72);
+  --glass-edge: rgba(172,198,216,.21);
+  --glass-highlight: rgba(220,234,245,.16);
+  --glass-shadow: rgba(5,12,19,.30);
+  --glass-fallback: #272f36;
   --active-filter-bg: var(--cream-filter-selected);
   --active-filter-press-bg: var(--cream-filter-pressed);
   --active-filter-color: var(--cream-filter-ink);
-  --spotlight-core: rgba(232,226,245,.05);
-  --spotlight-inner: rgba(249,229,217,.025);
-  --spotlight-outer: rgba(248,239,207,.01);
-  --macaron-white: rgba(242,241,221,.42);
+  --spotlight-core: rgba(173,207,232,.07);
+  --spotlight-inner: rgba(145,184,214,.03);
+  --spotlight-outer: rgba(204,156,86,.012);
+  --macaron-white: rgba(240,245,248,.42);
   --band-opacity: .38;
   --band-shadow-alpha: .07;
-  --recess-rgb: 6,12,9;
+  --recess-rgb: 6,12,19;
   --recess-alpha: .55;
   --rim-core-alpha: .42;
   --rim-secondary-alpha: .30;
-  --mint-surface: #2d443b;
-  --mint-ink: #b9ddc7;
-  --mint-border: #567d66;
-  --mint-rgb: 143,191,163;
-  --lavender-surface: #40394f;
-  --lavender-ink: #d3c3e9;
-  --lavender-border: #79648e;
-  --lavender-rgb: 180,155,207;
-  --apricot-surface: #4a3b34;
-  --apricot-ink: #e9c2aa;
-  --apricot-border: #9b755c;
-  --apricot-rgb: 214,169,138;
-  --cream-surface: #464231;
-  --cream-ink: #dfd299;
-  --cream-border: #96864f;
-  --cream-rgb: 209,191,126;
+  --mint-surface: #2b4253;
+  --mint-ink: #bad7ec;
+  --mint-border: #506e83;
+  --mint-rgb: 120,168,201;
+  --lavender-surface: #2e424f;
+  --lavender-ink: #c0d7e7;
+  --lavender-border: #536e80;
+  --lavender-rgb: 112,157,186;
+  --apricot-surface: #374149;
+  --apricot-ink: #ccd8e1;
+  --apricot-border: #596c7a;
+  --apricot-rgb: 132,153,170;
+  --cream-surface: #34434e;
+  --cream-ink: #c6d7e3;
+  --cream-border: #536b7b;
+  --cream-rgb: 128,157,180;
+  --active-accent-surface: #4b3c2b;
+  --active-accent-ink: #f2d39e;
+  --active-accent-border: #9c7448;
+  --active-accent-light: #edb96d;
 }
 :root, html body {
   --body-bg: var(--bg-main);
@@ -214,7 +220,7 @@ html.dark-mode, html body.dark-mode {
   --tag-remark-border: var(--cream-border);
 }
 
-/* Default optics: pearl highlight, lavender edge and apricot return light. */
+/* Default optics: pearl highlight, ocean edge and slate return light. */
 html body{--macaron-rgb:var(--lavender-rgb);--macaron-secondary-rgb:var(--apricot-rgb);--macaron-surface:var(--lavender-surface);--macaron-ink:var(--lavender-ink);--macaron-border:var(--lavender-border);--liquid-rim-light:var(--macaron-white);--liquid-rim-blue:rgba(var(--lavender-rgb),var(--rim-core-alpha));--liquid-rim-violet:rgba(var(--apricot-rgb),var(--rim-secondary-alpha));--glass-pressed-edge:var(--glass-edge)}
 html body .publication-card[data-pub-type="journal"]{--macaron-rgb:var(--cream-rgb);--macaron-secondary-rgb:var(--lavender-rgb);--macaron-surface:var(--cream-surface);--macaron-ink:var(--cream-ink);--macaron-border:var(--cream-border)}
 html body .publication-card[data-pub-type="conference"]{--macaron-rgb:var(--lavender-rgb);--macaron-secondary-rgb:var(--cream-rgb);--macaron-surface:var(--lavender-surface);--macaron-ink:var(--lavender-ink);--macaron-border:var(--lavender-border)}
@@ -254,40 +260,40 @@ html body .pub-filter-chip:not(.active):is(:hover,:focus-visible){background:var
 
 /* Filter states retain each button's own hue in both themes. */
 html:not(.dark-mode), html body:not(.dark-mode) {
-  --cream-filter-hover: #f1e4b7;
-  --cream-filter-selected: #ead99f;
-  --cream-filter-pressed: #e2ce8b;
-  --cream-filter-ink: #68541d;
-  --lavender-filter-hover: #ded4ef;
-  --lavender-filter-selected: #d4c6e9;
-  --lavender-filter-pressed: #c7b6df;
-  --lavender-filter-ink: #59446f;
-  --apricot-filter-hover: #f3d8c7;
-  --apricot-filter-selected: #edcdb7;
-  --apricot-filter-pressed: #e4bfa5;
-  --apricot-filter-ink: #75472f;
-  --mint-filter-hover: #cee7d8;
-  --mint-filter-selected: #c3dfcf;
-  --mint-filter-pressed: #b7d6c5;
-  --mint-filter-ink: #335a45;
+  --cream-filter-hover: #dbe7ef;
+  --cream-filter-selected: #cfdee8;
+  --cream-filter-pressed: #c3d6e2;
+  --cream-filter-ink: #354e60;
+  --lavender-filter-hover: #d4e3ed;
+  --lavender-filter-selected: #c8dce9;
+  --lavender-filter-pressed: #b9d1e1;
+  --lavender-filter-ink: #284a62;
+  --apricot-filter-hover: #dce6ec;
+  --apricot-filter-selected: #d2dfe7;
+  --apricot-filter-pressed: #c5d6e1;
+  --apricot-filter-ink: #3b5262;
+  --mint-filter-hover: #d0e3f0;
+  --mint-filter-selected: #c3daea;
+  --mint-filter-pressed: #b7d0e2;
+  --mint-filter-ink: #254f6b;
 }
 html.dark-mode, html body.dark-mode {
-  --cream-filter-hover: #514c36;
-  --cream-filter-selected: #5d563a;
-  --cream-filter-pressed: #4e482f;
-  --cream-filter-ink: #dfd299;
-  --lavender-filter-hover: #4a415c;
-  --lavender-filter-selected: #554a69;
-  --lavender-filter-pressed: #473c58;
-  --lavender-filter-ink: #d3c3e9;
-  --apricot-filter-hover: #574238;
-  --apricot-filter-selected: #624b3e;
-  --apricot-filter-pressed: #513d32;
-  --apricot-filter-ink: #e9c2aa;
-  --mint-filter-hover: #365145;
-  --mint-filter-selected: #405e4e;
-  --mint-filter-pressed: #304a3e;
-  --mint-filter-ink: #b9ddc7;
+  --cream-filter-hover: #384a57;
+  --cream-filter-selected: #3d5261;
+  --cream-filter-pressed: #354653;
+  --cream-filter-ink: #c6d7e3;
+  --lavender-filter-hover: #344956;
+  --lavender-filter-selected: #395264;
+  --lavender-filter-pressed: #304553;
+  --lavender-filter-ink: #c0d7e7;
+  --apricot-filter-hover: #3d4c58;
+  --apricot-filter-selected: #435563;
+  --apricot-filter-pressed: #3a4854;
+  --apricot-filter-ink: #ccd8e1;
+  --mint-filter-hover: #304b5e;
+  --mint-filter-selected: #3b576c;
+  --mint-filter-pressed: #304659;
+  --mint-filter-ink: #bad7ec;
 }
 html body:is(.dark-mode,:not(.dark-mode)) :is(.pub-filter-chip,.tag-option){--filter-fill:var(--cream-surface);--filter-base-ink:var(--cream-ink);--filter-edge:var(--cream-border);--filter-rgb:var(--cream-rgb);--filter-hover:var(--cream-filter-hover);--filter-selected:var(--cream-filter-selected);--filter-pressed:var(--cream-filter-pressed);--filter-ink:var(--cream-filter-ink);
  --active-filter-bg:var(--filter-selected);--active-filter-press-bg:var(--filter-pressed);--active-filter-color:var(--filter-ink);
@@ -318,7 +324,7 @@ html body:is(.dark-mode,:not(.dark-mode)) :is(.pub-filter-chip,.tag-option){bord
  html body :is(.pub-filter-chip,.tag-option,.nav ul li a,.mobile-menu ul li a){border-color:transparent!important}
 }
 
-/* Reserve mint for desktop/mobile navigation, including its optical band. */
+/* Use ocean blue for desktop/mobile navigation, including its optical band. */
 html body :is(.sidebar .nav,.mobile-menu) ul li a {
  --macaron-rgb:var(--mint-rgb);--macaron-secondary-rgb:var(--mint-rgb);
  --macaron-surface:var(--mint-surface);--macaron-ink:var(--mint-ink);--macaron-border:var(--mint-border);

@@ -75,9 +75,11 @@ document.addEventListener('DOMContentLoaded', function () {
     if (page === 'home') {
       names = {about: 'About', publications: 'Publications', poster: 'Posters', service: 'Academic Service', contact: 'Contact'};
       targets = byId(Object.keys(names));
+    } else if (page === 'news') {
+      targets = Array.from(document.querySelectorAll('#news h2'));
     } else if (page === 'blog-list') {
       targets = byId(['blog', 'blog-results']);
-      names = {blog: document.querySelector('#blog .blog-title-row h2')?.textContent.trim() || 'Blog',
+      names = {blog: (document.querySelector('#blog .blog-title-row h1') || document.querySelector('#blog .blog-title-row h2'))?.textContent.trim() || 'Blog',
         'blog-results': 'Posts'};
     } else if (page === 'blog-post') {
       targets = Array.from(document.querySelectorAll('.post-content h2,.post-content h3'));
@@ -198,25 +200,6 @@ document.addEventListener('DOMContentLoaded', function () {
     selectHash();
   }
   initDirectory();
-
-  if (document.body.dataset.page === 'home') {
-    const publicationTools = document.getElementById('publication-tools');
-    const desktopSlot = document.querySelector('.home-tools-rail-slot');
-    const inlineSlot = document.querySelector('.home-tools-slot');
-    if (publicationTools && desktopSlot && inlineSlot) {
-      function placePublicationTools() {
-        const focused = document.activeElement;
-        const restoreFocus = publicationTools.contains(focused);
-        const parent = wide.matches ? desktopSlot : inlineSlot;
-        if (publicationTools.parentElement !== parent) {
-          parent.append(publicationTools);
-          if (restoreFocus) focused.focus({preventScroll: true});
-        }
-      }
-      placePublicationTools();
-      wide.addEventListener('change', placePublicationTools);
-    }
-  }
 
   if (document.body.dataset.page !== 'blog-list') return;
   const tools = document.getElementById('blog-tools');
