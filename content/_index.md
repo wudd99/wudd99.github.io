@@ -42,15 +42,13 @@ timeline:
       current: true
 ---
 
-{{< section id="about" >}}
-## Welcome!
+{{< intro title="Hardware for Optimization & AI." summary="I'm an ECE PhD student at UC Santa Barbara. I design custom CMOS silicon, from in-memory digital Ising chips to probabilistic computing accelerators." >}}
+I am currently a third-year PhD student in the Department of [Electrical and Computer Engineering](https://www.ece.ucsb.edu/) (ECE) at the [University of California, Santa Barbara](https://www.ucsb.edu/) (UCSB). I am honored to have my PhD co-advised by **Prof. Luke Theogarajan** from UCSB, and **Prof. Bongjin Kim** from [KAIST](https://www.kaist.ac.kr/en/) (Daejeon, Republic of Korea).
 
-Greetings from Yihao! I am currently a 3rd-year PhD student in the Department of [Electrical and Computer Engineering](https://www.ece.ucsb.edu/) (ECE) at the [University of California, Santa Barbara](https://www.ucsb.edu/) (UCSB). I am honored to have my PhD co-advised by **Prof. Luke Theogarajan** from UCSB, and **Prof. Bongjin Kim** from [KAIST](https://www.kaist.ac.kr/en/) (Daejeon, Republic of Korea). Before joining UCSB, I earned a Bachelor of Engineering in Electronic Science and Technology and a Bachelor of Management in Information Management and Information Systems from [Beijing University of Technology](https://english.bjut.edu.cn/), as well as a Master of Science in Electrical and Computer Engineering from the [University of Florida](https://www.ufl.edu/).
-
-My research interests include **digital and mixed-signal in-memory computing**, and **ASIC-based accelerators for Combinatorial Optimization Problems (COPs) and Artificial Intelligence (AI)**. 
+Before joining UCSB, I earned a Bachelor of Engineering in Electronic Science and Technology and a Bachelor of Management in Information Management and Information Systems from [Beijing University of Technology](https://english.bjut.edu.cn/), as well as a Master of Science in Electrical and Computer Engineering from the [University of Florida](https://www.ufl.edu/).
 
 Outside of academia, I enjoy playing badminton, swimming, photography, and gaming. One of my dreams is to own a pickup truck (Especially Ford F-150 Raptor) and travel the world with a cat and a capybara by my side.
-{{< /section >}}
+{{< /intro >}}
 
 {{< pubs title="Publications" >}}
 <div class="publication-grid">
@@ -100,5 +98,3 @@ Santa Barbara, CA 93106
 Email: [yihao_wu@ucsb.edu](mailto:yihao_wu@ucsb.edu)
 
 {{< /section >}}
-
-

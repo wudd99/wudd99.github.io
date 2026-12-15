@@ -1,0 +1,26 @@
+{{ $recent := slice }}
+{{ range partialCached "updates.html" . }}
+  {{ $recent = $recent | append .entries }}
+  {{ if ge (len $recent) 4 }}{{ break }}{{ end }}
+{{ end }}
+<aside class="home-discovery" aria-label="Research updates and featured silicon">
+  <section class="discovery-card" aria-labelledby="recent-updates-heading">
+    <h2 id="recent-updates-heading">Recent Updates</h2>
+    <ul class="research-updates">{{ partial "update-rows.html" (first 4 $recent) }}</ul>
+    <a class="view-all-updates" href="/news/">View all updates <span aria-hidden="true">→</span></a>
+  </section>
+  <section class="discovery-card featured-silicon" aria-labelledby="featured-silicon-heading">
+    <h2 id="featured-silicon-heading">Featured Silicon</h2>
+    {{ $chips := where (site.GetPage "/silicon").Resources "Params.featured" true }}
+    {{ if ne (len $chips) 1 }}{{ errorf "Select exactly one featured chip in content/silicon/" }}{{ end }}
+    {{ range $chips }}
+      {{ $ratio := .Params.image_ratio | default "16 / 10" }}
+      {{ if not (findRE "^[1-9][0-9]* */ *[1-9][0-9]*$" $ratio) }}{{ errorf "Invalid image ratio for %s" .Title }}{{ end }}
+      <div class="featured-silicon-visual" style="aspect-ratio: {{ $ratio | safeCSS }}"><img src="{{ .Params.image }}" alt="{{ .Params.image_alt | default (printf "%s chip visual" .Title) }}" decoding="async"></div>
+      <div class="featured-silicon-title"><h3>{{ .Title }}</h3><span class="silicon-venue">{{ .Params.venue }}</span></div>
+      {{ .Content }}
+      <ul class="silicon-specs" aria-label="Chip specifications"><li>{{ .Params.technology }}</li><li>{{ .Params.category }}</li></ul>
+      <a class="featured-paper-link" href="{{ .Params.paper }}">View paper <span aria-hidden="true">→</span></a>
+    {{ end }}
+  </section>
+</aside>

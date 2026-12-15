@@ -1,0 +1,11 @@
+<section id="about" class="research-intro">
+  <h1>{{ .Get "title" }}</h1>
+  <p class="research-intro-copy">{{ .Get "summary" }}</p>
+  <div class="research-actions">
+    <a id="research-timeline" class="research-timeline-link glass-lens" href="/research-timeline/"><span aria-hidden="true">→</span> Research timeline</a>
+    <details class="bio-details">
+      <summary class="bio-toggle page-disclosure glass-lens"><span class="disclosure-mark" aria-hidden="true"></span>More about me</summary>
+      {{ .Inner | markdownify }}
+    </details>
+  </div>
+</section>

@@ -1,7 +1,3 @@
-{{ $counter := .Page.Scratch.Get "pubCounter" | default 0 }}
-{{ $counter = add $counter 1 }}
-{{ .Page.Scratch.Set "pubCounter" $counter }}
-
 {{ $pageLink := .Get "pagelink" }}
 {{ $sourceLink := .Get "sourcelink" }}
 {{ $pdf := .Get "pdf" }}
@@ -27,27 +23,16 @@
 
 {{ $topics := or (.Get "topic") (.Get "topics") "Research" }}
 
-<section
-  id='publication_{{ .Get "title" | urlize }}'
-  class='publication-card{{ if $pageLink }} clickable-card{{ end }}'
-  data-pub-type="{{ $pubType }}"
-  data-pub-type-label="{{ $typeLabel }}"
-  data-pub-topics="{{ $topics | plainify }}"
-  data-pub-source="{{ .Get "source" | plainify }}"
-  {{ with $pageLink }}
-    tabindex="0"
-    role="link"
-    aria-label='Open publication page: {{ $.Get "title" | plainify }}'
-    onclick="window.open('{{ . }}', '_blank', 'noopener');"
-    onkeydown="if(event.target===this && (event.key==='Enter' || event.key===' ')){ event.preventDefault(); window.open('{{ . }}', '_blank', 'noopener'); }"
-  {{ end }}
->
-  <div class="pub-card-header"><div class="pub-card-meta"><div class="card-type-group">
-<span class="card-index">{{ $counter }}</span><span class="meta-pill publication-type-pill type-{{ $pubType }}"><span>{{ $typeLabel }}</span><span class="publication-type-icon" aria-hidden="true"></span></span></div>
-{{ with $sourceLink }}<a class="pub-tag source" href="{{ . }}" target="_blank" rel="noopener" onclick="event.stopPropagation();">{{ $.Get "source" }}</a>{{ end }}
-</div>
-{{ with $pdf }}<a class="pub-tag link" aria-label="Read PDF: {{ $.Get "title" | plainify }}" href="{{ . }}" target="_blank" rel="noopener" onclick="event.stopPropagation();"><span class="pub-pdf-icon" aria-hidden="true"></span><span>PDF</span></a>{{ end }}
-</div>
-<h3>{{ .Get "title" | safeHTML }}</h3><p class="pub-authors">{{ .Get "authors" | safeHTML }}</p>
+{{ $id := printf "publication_%s" (.Get "title" | urlize) }}
+<article id="{{ $id }}" class="publication-card"
+  data-pub-type="{{ $pubType }}" data-pub-type-label="{{ $typeLabel }}"
+  data-pub-topics="{{ $topics | plainify }}" data-pub-source="{{ .Get "source" | plainify }}">
+  <h3 id="{{ $id }}-title">{{ .Get "title" | safeHTML }}</h3>
+  {{ with $pageLink }}<a class="publication-card-link" href="{{ . }}" target="_blank" rel="noopener" aria-labelledby="{{ $id }}-title"></a>{{ end }}
+  <p class="pub-authors">{{ .Get "authors" | safeHTML }}</p>
+  <div class="pub-card-header">
+    {{ with $sourceLink }}<a class="pub-tag source" href="{{ . }}" target="_blank" rel="noopener">{{ partial "venue.html" ($.Get "source") }}</a>{{ end }}
+    {{ with $pdf }}<a class="pub-tag link" aria-label="Read PDF: {{ $.Get "title" | plainify }}" href="{{ . }}" target="_blank" rel="noopener"><span class="pub-pdf-icon" aria-hidden="true"></span><span>PDF</span></a>{{ end }}
+  </div>
 {{ with .Get "remark" }}<div class="pub-tags"><span class="pub-tag remark" data-remark-color="{{ $.Get "remarkcolor" | default "#d1ffd1" }}">{{ . | safeHTML }}</span></div>{{ end }}
-</section>
+</article>

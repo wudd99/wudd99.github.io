@@ -2,7 +2,9 @@
 window.WYH_SITE_DATA = window.WYH_SITE_DATA || {};
 window.WYH_SITE_DATA.timelineItems = {{ with .Params.timeline.items }}{{ . | jsonify | safeJS }}{{ else }}[]{{ end }};
 </script>
-{{ range slice "site" "glass" "layout" }}
+{{ $scripts := slice "site" "glass" "layout" }}
+{{ if .IsHome }}{{ $scripts = slice "site" "research-home" "glass" "layout" }}{{ end }}
+{{ range $scripts }}
 {{ with resources.Get (printf "js/%s.js" .) | fingerprint }}<script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" defer></script>{{ end }}
 {{ end }}
 

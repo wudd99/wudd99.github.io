@@ -1,0 +1,9 @@
+{{ define "main" }}
+  <h1>{{ .Title }}</h1>
+  {{ range partialCached "updates.html" . }}
+    <section aria-labelledby="year-{{ .year }}">
+      <h2 id="year-{{ .year }}">{{ .year }}</h2>
+      <ul class="news-list">{{ partial "update-rows.html" .entries }}</ul>
+    </section>
+  {{ end }}
+{{ end }}

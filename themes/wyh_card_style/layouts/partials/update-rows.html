@@ -1,0 +1,3 @@
+{{ range . }}
+  <li><time datetime="{{ replace .date "." "-" }}">{{ .date }}</time><span>{{ .text | markdownify }}</span></li>
+{{ end }}

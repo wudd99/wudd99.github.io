@@ -385,22 +385,6 @@ document.addEventListener('DOMContentLoaded', function() {
         return 'Other';
       }
 
-      function iconForPubType(type) {
-        if (type === 'journal' || type === 'conference') {
-          return '<span class="publication-type-icon" aria-hidden="true"></span>';
-        }
-        return '<svg class="ui-icon tabler-icon" data-icon="tabler-layers-intersect" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" d="M0 0h24v24H0z" fill="none"/> <path d="M8 4m0 2a2 2 0 0 1 2 -2h8a2 2 0 0 1 2 2v8a2 2 0 0 1 -2 2h-8a2 2 0 0 1 -2 -2z" /> <path d="M4 8m0 2a2 2 0 0 1 2 -2h8a2 2 0 0 1 2 2v8a2 2 0 0 1 -2 2h-8a2 2 0 0 1 -2 -2z" /></svg>';
-      }
-
-      function escapeHTML(value) {
-        return String(value == null ? '' : value)
-          .replace(/&/g, '&amp;')
-          .replace(/</g, '&lt;')
-          .replace(/>/g, '&gt;')
-          .replace(/"/g, '&quot;')
-          .replace(/'/g, '&#39;');
-      }
-
       function collectPublicationMeta(card) {
         var title = sanitizeLabel((card.querySelector('h3') || {}).textContent || '');
         var source = sanitizeLabel(card.dataset.pubSource || (card.querySelector('.pub-tag.source') || {}).textContent || '');
@@ -419,33 +403,6 @@ document.addEventListener('DOMContentLoaded', function() {
           typeLabel: typeLabel,
           topics: topics
         };
-      }
-
-      function ensurePublicationTypePill(card, meta) {
-        if (!card || !meta) return;
-
-        var holder = card.querySelector('.pub-card-meta');
-        if (!holder) {
-          holder = document.createElement('div');
-          holder.className = 'pub-card-meta';
-
-          var titleNode = card.querySelector('h3');
-          if (titleNode) {
-            card.insertBefore(holder, titleNode);
-          } else {
-            card.insertBefore(holder, card.firstChild);
-          }
-        }
-
-        var pill = holder.querySelector('.publication-type-pill');
-        if (!pill) {
-          pill = document.createElement('span');
-          holder.insertBefore(pill, holder.firstChild);
-        }
-        pill.className = 'meta-pill publication-type-pill type-' + meta.type;
-        pill.innerHTML =
-          '<span>' + escapeHTML(meta.typeLabel) + '</span>' +
-          iconForPubType(meta.type);
       }
 
       function resolveSectionAndGrid(id, gridClass) {
@@ -478,9 +435,10 @@ document.addEventListener('DOMContentLoaded', function() {
         var grid = publicationRefs.grid;
 
         if (!publicationsAnchor || !grid || !grid.parentNode) return [];
+        var toolsSelector = '#publication-tools,.pub-filter-shell';
         if (
-          (publicationsRoot && publicationsRoot.querySelector('.pub-filter-shell')) ||
-          (publicationsAnchor && publicationsAnchor.querySelector && publicationsAnchor.querySelector('.pub-filter-shell'))
+          (publicationsRoot && publicationsRoot.querySelector(toolsSelector)) ||
+          (publicationsAnchor && publicationsAnchor.querySelector && publicationsAnchor.querySelector(toolsSelector))
         ) {
           return [];
         }
@@ -490,8 +448,6 @@ document.addEventListener('DOMContentLoaded', function() {
 
         var metas = cards.map(function(card) {
           var meta = collectPublicationMeta(card);
-
-          ensurePublicationTypePill(card, meta);
 
           card.dataset.pubType = meta.type;
           card.dataset.pubTypeLabel = meta.typeLabel;
@@ -525,13 +481,13 @@ document.addEventListener('DOMContentLoaded', function() {
         });
 
         var shell = document.createElement('div');
-        shell.className = 'pub-filter-shell home-publication-tools';
+        shell.className = 'home-publication-tools';
         shell.id = 'publication-tools';
         shell.setAttribute('aria-label', 'Search and filter publications');
         shell.innerHTML = '<form class="post-search publication-search" role="search">' +
           '<label class="visually-hidden" for="publication-query">Search publications</label>' +
           '<div class="search-field"><svg class="ui-icon tabler-icon" data-icon="tabler-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" d="M0 0h24v24H0z" fill="none"/> <path d="M10 10m-7 0a7 7 0 1 0 14 0a7 7 0 1 0 -14 0" /> <path d="M21 21l-6 -6" /></svg>' +
-          '<input id="publication-query" type="search" placeholder="Search papers…" aria-controls="publication-results" aria-describedby="publication-search-help"></div>' +
+          '<input id="publication-query" type="search" placeholder="Search titles, authors, venues..." aria-controls="publication-results" aria-describedby="publication-search-help"></div>' +
           '<p class="search-help visually-hidden" id="publication-search-help">Titles, authors &amp; venues</p></form>';
         grid.id = 'publication-results';
 
@@ -541,22 +497,23 @@ document.addEventListener('DOMContentLoaded', function() {
           query: ''
         };
 
-        function makeGroup(name, options, allLabel) {
+        function makeGroup(name, options) {
           if (!options.length) return null;
 
           var group = document.createElement('div');
           group.className = 'pub-filter-group';
           group.setAttribute('role', 'group');
           group.setAttribute('aria-label', name === 'type' ? 'Publication type' : 'Research topic');
-          var groupLabel = document.createElement('h3');
-          groupLabel.className = 'pub-filter-group-label rail-block-heading';
-          groupLabel.innerHTML = name === 'type' ? '<svg class="ui-icon tabler-icon rail-heading-icon" data-icon="tabler-category-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" d="M0 0h24v24H0z" fill="none"/> <path d="M14 4h6v6h-6z" /> <path d="M4 14h6v6h-6z" /> <path d="M17 17m-3 0a3 3 0 1 0 6 0a3 3 0 1 0 -6 0" /> <path d="M7 7m-3 0a3 3 0 1 0 6 0a3 3 0 1 0 -6 0" /></svg><span class="rail-heading-title">Publication type</span>' : '<svg class="ui-icon tabler-icon rail-heading-icon" data-icon="tabler-atom-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" d="M0 0h24v24H0z" fill="none"/> <path d="M12 12m-3 0a3 3 0 1 0 6 0a3 3 0 1 0 -6 0" /> <path d="M12 21l0 .01" /> <path d="M3 9l0 .01" /> <path d="M21 9l0 .01" /> <path d="M8 20.1a9 9 0 0 1 -5 -7.1" /> <path d="M16 20.1a9 9 0 0 0 5 -7.1" /> <path d="M6.2 5a9 9 0 0 1 11.4 0" /></svg><span class="rail-heading-title">Research topic</span>';
+          var groupLabel = document.createElement('span');
+          groupLabel.className = 'pub-filter-group-label';
+          groupLabel.textContent = name === 'type' ? 'Type' : 'Topic';
+          groupLabel.setAttribute('aria-hidden', 'true');
           group.appendChild(groupLabel);
 
           var allChip = document.createElement('button');
           allChip.type = 'button';
           allChip.className = 'pub-filter-chip active';
-          allChip.textContent = allLabel;
+          allChip.textContent = 'All';
           allChip.dataset.filterType = name;
           allChip.dataset.filterValue = '';
           allChip.setAttribute('aria-controls', 'publication-results');
@@ -576,27 +533,30 @@ document.addEventListener('DOMContentLoaded', function() {
           return group;
         }
 
-        [
-          makeGroup('type', presentTypes, 'All types'),
-          makeGroup('topic', topics, 'All topics')
-        ].filter(Boolean).forEach(function(group) {
-          shell.appendChild(group);
-        });
-
         var resultStatus = document.createElement('p');
-        resultStatus.className = 'publication-filter-status';
+        resultStatus.className = 'visually-hidden';
         resultStatus.setAttribute('role', 'status');
         resultStatus.setAttribute('aria-live', 'polite');
-        var summary = document.createElement('section');
-        summary.className = 'publication-summary';
-        summary.setAttribute('aria-label', 'Filter results');
-        summary.innerHTML = '<h3 class="rail-block-heading rail-summary-heading"><svg class="ui-icon tabler-icon rail-heading-icon" data-icon="tabler-list-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" d="M0 0h24v24H0z" fill="none"/> <path d="M3.5 5.5l1.5 1.5l2.5 -2.5" /> <path d="M3.5 11.5l1.5 1.5l2.5 -2.5" /> <path d="M3.5 17.5l1.5 1.5l2.5 -2.5" /> <path d="M11 6l9 0" /> <path d="M11 12l9 0" /> <path d="M11 18l9 0" /></svg><span class="rail-heading-title">Results</span></h3>';
-        summary.appendChild(resultStatus);
-        shell.appendChild(summary);
         var actions = document.createElement('div');
         actions.className = 'publication-tool-actions';
-        actions.innerHTML = '<a href="#publications">View results ↓</a><button type="button" class="text-button" data-publication-clear>Clear filters</button>';
-        summary.appendChild(actions);
+        var clearButton = document.createElement('button');
+        clearButton.type = 'button';
+        clearButton.className = 'text-button';
+        clearButton.textContent = 'Clear filters';
+        clearButton.setAttribute('data-publication-clear', '');
+        clearButton.hidden = true;
+        var toolbarTop = document.createElement('div');
+        toolbarTop.className = 'publication-toolbar-top';
+        toolbarTop.append(shell.querySelector('form'), actions);
+        shell.appendChild(toolbarTop);
+
+        var toolbarFilters = document.createElement('div');
+        toolbarFilters.className = 'publication-toolbar-filters';
+        [makeGroup('type', presentTypes), makeGroup('topic', topics)].filter(Boolean).forEach(function(group) {
+          toolbarFilters.appendChild(group);
+        });
+        toolbarFilters.appendChild(clearButton);
+        shell.append(toolbarFilters, resultStatus);
         var empty = document.createElement('div');
         empty.className = 'publication-empty utility-panel';
         empty.hidden = true;
@@ -616,7 +576,8 @@ document.addEventListener('DOMContentLoaded', function() {
           return String(value || '').normalize('NFKC').toLocaleLowerCase();
         }
         var searchTexts = cards.map(function(card, index) {
-          return normalizeSearch(card.textContent + ' ' + metas[index].source + ' ' + metas[index].topics.join(' '));
+          var meta = metas[index];
+          return normalizeSearch([card.textContent, meta.typeLabel, meta.source, meta.topics.join(' ')].join(' '));
         });
         function applyFilters() {
           var words = normalizeSearch(state.query).trim().split(/\s+/).filter(Boolean);
@@ -633,6 +594,7 @@ document.addEventListener('DOMContentLoaded', function() {
             if (matches) visible += 1;
           });
           resultStatus.textContent = visible + ' of ' + cards.length + ' publications';
+          clearButton.hidden = !words.length && !state.type && !state.topic;
           empty.hidden = visible !== 0;
         }
 
@@ -668,7 +630,9 @@ document.addEventListener('DOMContentLoaded', function() {
           applyFilters();
         });
 
-        grid.parentNode.insertBefore(shell, grid);
+        var inlineSlot = publicationsRoot.querySelector('.home-tools-slot');
+        if (inlineSlot) inlineSlot.appendChild(shell);
+        else grid.parentNode.insertBefore(shell, grid);
         refreshFilterUI();
         applyFilters();
 
@@ -751,10 +715,11 @@ document.addEventListener('DOMContentLoaded', function() {
         section.id = 'research-timeline';
         section.className = 'research-timeline markers-only timeline-md-driven';
 
+        var positions = items.map(function(_, index) {
+          return items.length === 1 ? 50 : 9 + index * 82 / (items.length - 1);
+        });
         var markerHTML = items.map(function(item, index) {
-          var markerStart = 8;
-          var markerEnd = 80;
-          var left = items.length === 1 ? markerEnd : markerStart + (index * ((markerEnd - markerStart) / (items.length - 1)));
+          var left = positions[index];
           var isActive = index === activeIndex;
           var isCurrent = item.current;
           return '<button type="button" class="timeline-marker' + (isCurrent ? ' current' : '') + (isActive ? ' active' : '') + '" style="left:' + left + '%;" data-timeline-index="' + index + '" aria-label="Show ' + escapeHTML(item.year) + ' timeline details" aria-pressed="' + (isActive ? 'true' : 'false') + '">' +
@@ -781,14 +746,21 @@ document.addEventListener('DOMContentLoaded', function() {
           '<div class="research-timeline-header">' +
             '<div><h3>Research timeline</h3></div>' +
           '</div>' +
-          '<div class="timeline-track"><div class="timeline-marker-bar" aria-label="Research timeline milestones">' + markerHTML + '</div>' + detailHTML + '</div>';
+          '<div class="timeline-track"><div class="timeline-marker-bar" role="group" aria-label="Research timeline milestones">' +
+            '<span class="timeline-progress" aria-hidden="true" style="width:' + positions[activeIndex] + '%;"></span>' +
+            markerHTML + '</div>' + detailHTML + '</div>';
 
         publicationsRoot.parentNode.insertBefore(section, publicationsRoot);
 
         var markers = Array.prototype.slice.call(section.querySelectorAll('.timeline-marker'));
         var details = Array.prototype.slice.call(section.querySelectorAll('.timeline-item'));
 
+        var progress = section.querySelector('.timeline-progress');
+
         function setActiveTimeline(index) {
+          if (index === activeIndex) return;
+          activeIndex = index;
+          progress.style.width = positions[index] + '%';
           markers.forEach(function(marker, markerIndex) {
             var active = markerIndex === index;
             marker.classList.toggle('active', active);
@@ -849,7 +821,12 @@ document.addEventListener('DOMContentLoaded', function() {
         }, false);
       });
 
-      setActiveLinks(normalizePath(window.location.pathname).indexOf('/blog') === 0 ? '/blog/' : '/');
+      var pagePath = normalizePath(window.location.pathname) + '/';
+      var currentPage = allNavLinks.find(function(link) {
+        var href = link.getAttribute('href');
+        return href && href !== '/' && pagePath.indexOf(href) === 0;
+      });
+      setActiveLinks(currentPage ? currentPage.getAttribute('href') : '/');
 
     });
 

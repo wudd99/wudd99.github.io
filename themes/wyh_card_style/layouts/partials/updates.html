@@ -1,0 +1,27 @@
+{{- /* Read the monthly Markdown lists once. Preserve author order within each month. */ -}}
+{{- $months := newScratch -}}
+{{- $date := "" -}}
+{{- range split (site.GetPage "/updates").RawContent "\n" -}}
+  {{- $line := strings.TrimSpace . -}}
+  {{- if hasPrefix $line "## " -}}
+    {{- $date = replace (strings.TrimPrefix "## " $line) "-" "." -}}
+    {{- if not (findRE "^[1-9][0-9]{3}([.](0[1-9]|1[0-2]))?$" $date) -}}
+      {{- errorf "Invalid date in updates.md: %q" $date -}}
+    {{- end -}}
+  {{- else if and $date (hasPrefix $line "- ") -}}
+    {{- $entry := dict "date" $date "text" (strings.TrimPrefix "- " $line) -}}
+    {{- $months.Add $date (slice $entry) -}}
+  {{- else if $line -}}
+    {{- errorf "Expected a month heading or bullet in updates.md, got %q" $line -}}
+  {{- end -}}
+{{- end -}}
+{{- $years := newScratch -}}
+{{- range $month, $entries := $months.Values -}}
+  {{- $years.Set (substr $month 0 4) ($entries | append ($years.Get (substr $month 0 4) | default slice)) -}}
+{{- end -}}
+{{- $archive := slice -}}
+{{- range $year, $entries := $years.Values -}}
+  {{- $archive = $archive | append (dict "year" $year "entries" $entries) -}}
+{{- end -}}
+{{- if not $archive }}{{ errorf "No entries in updates.md" }}{{ end -}}
+{{- return (sort $archive "year" "desc") -}}

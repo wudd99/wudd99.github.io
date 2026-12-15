@@ -1,0 +1,2 @@
+{{- $label := replaceRE "([^ ])'([0-9]{2})" "$1 '$2" . -}}
+{{- if hasPrefix $label "JxCDC" }}IEEE {{ end -}}{{ $label -}}

@@ -1,0 +1,454 @@
+body[data-page] {
+  --paper-ink: #172c40;
+  --paper-muted: #435767;
+  --paper-link: #134f74;
+  --paper-glass: rgb(248 252 255 / .84);
+  --paper-edge: rgba(70,109,137,.30);
+}
+html.dark-mode body[data-page] {
+  --paper-ink: #f2f6fb;
+  --paper-muted: #cedeec;
+  --paper-link: #a8dfff;
+  --paper-glass: rgb(33 48 62 / .88);
+  --paper-edge: rgba(189,216,238,.32);
+}
+/* Use the published site's desktop columns and responsive outer inset. */
+@media (min-width:1200px) {
+  html body[data-page] .container {
+    grid-template-columns:var(--sidebar-width) minmax(0,1fr) var(--rail-width);
+    max-width:none;
+    column-gap:var(--layout-gap);
+    padding-inline:var(--wide-edge,32px);
+  }
+}
+html body :is(#about,#blog) h1 {
+  margin:0 0 .625rem;
+  font:inherit;
+  font-size:clamp(1.5rem,8vw,2.125rem);
+  font-weight:700;
+  line-height:1.16;
+  letter-spacing:-.02em;
+  color:var(--text-heading);
+}
+@media (min-width:768px) {
+  html body :is(#about,#blog) h1 {font-size:clamp(2.5rem,3.2vw,3rem)}
+}
+/* Hero typography and spacing stay local to the homepage. */
+html body #about {
+  --intro-ink:#4a5562;
+  padding-block-start:clamp(8px,1vw,12px);
+}
+html.dark-mode body #about {--intro-ink:#aeb7c2}
+html body #about h1 {
+  font-size:clamp(1.35rem,7.2vw,1.9125rem);
+  margin-block-end:.875rem;
+  text-wrap:balance;
+}
+@media (min-width:768px) {
+  html body #about h1 {font-size:clamp(2.25rem,2.88vw,2.7rem)}
+}
+html body #about .research-intro-copy {
+  margin:0;
+  max-width:72ch;
+  text-wrap:pretty;
+  font-size:clamp(1.0625rem,1.3vw,1.1875rem);
+  line-height:1.65;
+  color:var(--intro-ink);
+}
+html body #about .research-actions {
+  --action-height:2.5rem;
+  --research-action-icon-gap:.4rem;
+  display:grid;
+  grid-template-columns:max-content minmax(0,1fr);
+  align-items:start;
+  column-gap:1.125rem;
+  margin-block-start:1.25rem;
+}
+html body #about .bio-details {
+  grid-area:1 / 1 / 2 / -1;
+  display:grid;
+  grid-template-columns:subgrid;
+}
+html body #about .bio-details::details-content {grid-column:1 / -1}
+html body #about .bio-details > p {grid-column:1 / -1}
+html body .inline-page-directory > summary.page-disclosure {
+  min-height:44px;
+  padding:.625rem .875rem;
+  border:1px solid var(--paper-edge);
+  border-radius:999px;
+  background:var(--paper-glass);
+  color:var(--text-heading);
+  font-size:1rem;
+  font-weight:700;
+  line-height:1.45;
+  cursor:pointer;
+}
+html body #about .research-actions :is(.bio-toggle,.research-timeline-link) {
+  min-height:var(--action-height);
+  font-size:1rem;
+  font-weight:500;
+  line-height:1.45;
+  cursor:pointer;
+  display:inline-flex;
+  align-items:center;
+  gap:var(--research-action-icon-gap);
+}
+html body #about .bio-toggle {
+  grid-column:2;
+  justify-self:start;
+  list-style:none;
+  /* Reserve the edge and expand around the existing text position. */
+  --toggle-inset:clamp(8px,2.5vw,10px);
+  padding-inline:var(--toggle-inset);
+  margin-inline-start:calc(-1px - var(--toggle-inset));
+}
+/* Share the timeline lens, clearing only its resting surface. */
+@layer site-liquidgl {
+  html body[data-page="home"] #about .bio-details > .bio-toggle.glass-lens:not(:is(
+    [data-liquidgl-hover],:focus-visible,:active,[data-liquidgl-pressed]
+  )) {
+    --lens-face:transparent;
+    --lens-edge:transparent;
+    --lens-depth:none;
+    --lens-filter:none;
+    color:var(--intro-ink) !important;
+    /* The pointer tracker pauses during scrolling and reduced motion. */
+    @media (hover:hover) {
+      &:hover {
+        --lens-face:inherit;
+        --lens-edge:var(--sand-mist-micro-hover-edge);
+        --lens-depth:inherit;
+        --lens-filter:inherit;
+        color:var(--text-heading) !important;
+      }
+    }
+  }
+  html body[data-page="home"] #about .bio-details[open] > .bio-toggle.glass-lens:not(:is(
+    :hover,:focus-visible,:active,[data-liquidgl-pressed]
+  )) {color:var(--prose-link-hover) !important}
+}
+html body #about .bio-details > .bio-toggle::-webkit-details-marker {display:none}
+html body #about .bio-details > .bio-toggle > .disclosure-mark {
+  flex:none;
+  inline-size:.45em;
+  block-size:.55em;
+  background:currentColor;
+  clip-path:polygon(0 0,100% 50%,0 100%);
+}
+html body #about .bio-details[open] > .bio-toggle > .disclosure-mark {transform:rotate(90deg)}
+html body #about .research-timeline-link {
+  grid-area:1 / 1;
+  padding:.4375rem .875rem;
+  border:1px solid var(--lens-edge);
+  border-radius:var(--sand-mist-radius-control);
+  color:var(--text-heading);
+  z-index:1;
+  justify-self:start;
+  text-decoration:none;
+  scroll-margin-block-start:6rem;
+}
+@media (max-width:420px) {
+  html body #about .research-actions {column-gap:1rem}
+  html body #about .research-actions :is(.bio-toggle,.research-timeline-link) {font-size:.9rem}
+  html body #about .research-actions .research-timeline-link {padding-inline:.6rem}
+}
+@media (max-width:360px) {
+  html body #about .research-actions {--research-action-icon-gap:.3rem}
+  html body #about .research-actions .research-timeline-link {padding-inline:.45rem}
+}
+html body .inline-page-directory {
+  padding:0;
+  border:0;
+  background:transparent;
+  -webkit-backdrop-filter:none;
+  backdrop-filter:none;
+  box-shadow:none;
+}
+html body .inline-page-directory nav {padding:.375rem 0 0}
+html body .page-directory-material .page-toc a {
+  display:flex;
+  align-items:center;
+  min-height:44px;
+  padding:.5rem .75rem;
+  border:1px solid transparent;
+  border-radius:12px;
+  font-size:.875rem;
+}
+html body .page-directory-material .page-toc a:is(:hover,:focus-visible,[aria-current="location"]) {
+  background:var(--paper-glass);
+  color:var(--text-heading);
+}
+html body :is(.page-disclosure,.page-directory-material .page-toc a):focus-visible {
+  outline:2px solid var(--paper-link);
+  outline-offset:-3px;
+}
+html body #about :is(.bio-details :is(summary,a),.research-timeline-link):focus-visible {
+  outline:2px solid var(--paper-link);
+  outline-offset:3px;
+}
+html body #about .bio-details p {
+  margin:.375rem 0 .875rem;
+  color:var(--text-main);
+  font-size:1.0625rem;
+  line-height:1.7;
+}
+html body #about .bio-details p:first-of-type {margin-top:1.125rem}
+html body #about .bio-details p:last-child {margin-bottom:0}
+html body :is(.publication-card,.poster-card) h3 {margin:0 0 .6rem;line-height:1.4}
+html body :is(.publication-card,.poster-card) h3 a {color:var(--paper-link);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.17em}
+html body :is(.publication-card,.poster-card) .pub-authors {margin:.25rem 0 .9rem;font-size:1rem;line-height:1.55}
+html body :is(.publication-card,.poster-card) .pub-card-header {margin:.5rem 0 0;flex-wrap:wrap}
+html body[data-page="home"] .content-area > :is(#about,#publications,#poster,#service,#contact) {
+  margin-block-end:clamp(16px,2vw,24px);
+}
+html body[data-page="home"] .content-area > #about {
+  margin-block-end:clamp(32px, 3.75vw, 50px);
+}
+#publications {
+  container: publications / inline-size;
+}
+html body #publications .publications-heading {
+  position: relative;
+  z-index: 4;
+  display: grid;
+  gap: .625rem 1rem;
+  margin-block-end: .75rem;
+  padding-inline-end: 1px;
+}
+html body #publications .publications-heading > h2 {
+  margin: 0;
+  padding-block: 0 .5rem;
+}
+html body #publications .home-tools-slot {
+  margin: 0;
+}
+html body #publications .home-publication-tools {
+  --publication-control-height: 44px;
+  position: relative;
+}
+html body #publications .publication-toolbar-filters {
+  position: absolute;
+  inset-block-start: calc(100% + .5rem);
+  inset-inline-end: 0;
+  z-index: 1;
+  inline-size: min(100%, 23rem);
+  max-block-size: min(60dvh, 22rem);
+  box-sizing: border-box;
+  padding: .75rem;
+  overflow: auto;
+  overscroll-behavior: contain;
+  gap: .625rem;
+}
+html body #publications .publication-toolbar-filters .pub-filter-group {
+  flex-basis: 100%;
+}
+html body #publications .publication-toolbar-filters .pub-filter-group-label {
+  flex-basis: 100%;
+}
+html body #publications .publication-search .search-field > .ui-icon {
+  order: -1;
+}
+html body #publications .publication-filters-toggle {
+  position: relative;
+  inline-size: var(--publication-control-height);
+  min-inline-size: var(--publication-control-height);
+  padding: 0;
+}
+html body #publications .publication-filters-toggle .ui-icon {
+  inline-size: 18px;
+  block-size: 18px;
+}
+.publication-filters-toggle > .filter-indicator { display: none; }
+html body #publications .home-publication-tools:has(
+  .pub-filter-chip[aria-pressed="true"]:not([data-filter-value=""])
+) .publication-filters-toggle > .filter-indicator {
+  display: block;
+  position: absolute;
+  inset-block-start: 6px;
+  inset-inline-end: 6px;
+  inline-size: 5px;
+  block-size: 5px;
+  border-radius: 50%;
+  background: var(--sand-mist-accent);
+  pointer-events: none;
+}
+html body #publications .publication-card > .pub-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  gap: .5rem .75rem;
+}
+html body #publications .publication-card > .pub-card-header > .pub-tag.link {
+  position: relative;
+  margin-inline-start: 0;
+}
+@container publications (min-width: 18rem) {
+  html body #publications .publication-card > .pub-card-header > .pub-tag.link::before {
+    content: "";
+    position: absolute;
+    inset-block-start: 50%;
+    inset-inline-start: -.375rem;
+    translate: 0 -50%;
+    inline-size: 1px;
+    block-size: 14px;
+    background: color-mix(in srgb, var(--sand-mist-micro-edge) 65%, transparent);
+    pointer-events: none;
+  }
+}
+@container publications (min-width: 33rem) {
+  html body #publications .publications-heading:has(.publication-toolbar-top) {
+    --publication-toolbar-width: min(100%, 23rem);
+    grid-template-columns: max-content minmax(0, 1fr);
+    align-items: center;
+  }
+  html body #publications .publications-heading:has(.publication-toolbar-top) > h2 {
+    grid-area: 1 / 1;
+    padding: 0;
+    border: 0;
+  }
+  html body #publications .publications-heading:has(.publication-toolbar-top) > h2::after {
+    content: none;
+  }
+  html body #publications .publications-heading:has(.publication-toolbar-top)::after {
+    content: "";
+    grid-column: 1 / -1;
+    block-size: 3px;
+    background:
+      linear-gradient(var(--section-accent-gradient), var(--section-accent-gradient)) left bottom / 112px 3px no-repeat,
+      linear-gradient(var(--section-border), var(--section-border)) left bottom / 100% 1px no-repeat;
+  }
+  html body #publications .home-tools-slot:not(:empty),
+  html body #publications .home-tools-slot .home-publication-tools {
+    display: contents;
+  }
+  html body #publications .home-publication-tools {
+    --publication-control-height: 38px;
+  }
+  html body #publications .publication-toolbar-top {
+    grid-area: 1 / 2;
+    justify-self: end;
+    inline-size: var(--publication-toolbar-width);
+    gap: .5rem;
+  }
+  html body #publications .publication-toolbar-filters {
+    grid-area: 1 / 2 / 2 / 3;
+    /* The toolbar is centered in this row. Offset from its own lower edge. */
+    inset-block-start: calc((100% + var(--publication-control-height)) / 2 + .5rem);
+    inline-size: var(--publication-toolbar-width);
+  }
+}
+html body[data-page] .sidebar-appearance .appearance-button {
+  inline-size: fit-content;
+  max-inline-size: 100%;
+  min-block-size: 36px;
+  padding: .35rem .625rem;
+  gap: .375rem;
+  font-size: .8125rem;
+}
+html body[data-page] .sidebar-appearance .appearance-button .ui-icon {
+  inline-size: 16px;
+  block-size: 16px;
+}
+html body[data-page="home"] :is(.publication-grid,.poster-grid) {
+  row-gap:8px;
+  margin-block-end:0;
+}
+html body[data-page="home"] :is(#poster,#contact) > h2 {padding-block-start:0}
+html body[data-page="home"] #service > ul {row-gap:4px}
+html body[data-page="home"] :is(.publication-card,.poster-card) {
+  --research-entry-padding-block:clamp(10px,1vw,14px);
+  padding-block:var(--research-entry-padding-block);
+}
+html body[data-page="home"] :is(.publication-card,.poster-card)::before {
+  inset-block-start:var(--research-entry-padding-block);
+}
+html body[data-page="home"] #service li {
+  padding-block:7px;
+  transform:none!important;
+  transition:none!important;
+}
+html body[data-page="home"] #service li::before {
+  content:"";
+  flex:0 0 6px;
+  inline-size:6px;
+  block-size:6px;
+  margin-block-start:calc((1lh - 6px) / 2);
+  border:0;
+  border-radius:50%;
+  color:inherit;
+  background:currentColor;
+  font:inherit;
+}
+#publications article {scroll-margin-block-start:1rem}
+html body #publication-filter-options[hidden] {display:none}
+html body :is(.home-publication-tools,.publication-card,.poster-card) :is(a,summary,button,input):focus-visible {outline:3px solid var(--paper-link)!important;outline-offset:3px}
+@media(max-width:767px) {
+  html body .home-publication-tools .pub-filter-chip, html body .mobile-menu .close-menu {min-height:44px;min-width:44px}
+  html body .home-publication-tools .pub-filter-chip {font-size:.875rem}
+}
+@media(prefers-reduced-transparency:reduce),(prefers-contrast:more) {
+  body[data-page] {--paper-glass:#fafcff}
+  html.dark-mode body[data-page] {--paper-glass:#162636}
+  html body :is(.publication-card,.poster-card){background:var(--paper-glass)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+}
+
+/* The article reader uses the published site's centered, warm glass card. */
+html body #blog .blog-title-row {margin:0 0 1.5rem}
+html body .blog-list .inline-page-directory {margin:0 0 1.25rem}
+html body .blog-list .inline-page-directory > summary {padding:.625rem .875rem}
+
+html body[data-page="blog-post"] .blog-post {
+  color:var(--text-main);
+}
+html body[data-page="blog-post"] .blog-post :is(.post-header,.post-content) {background:transparent}
+html body[data-page="blog-post"] .blog-post .post-header h1 {color:var(--text-main)}
+html body[data-page="blog-post"] .blog-post .post-eyebrow {color:var(--primary)}
+html body[data-page="blog-post"] :is(.post-content a:any-link,.blog-back-link) {color:var(--prose-link)}
+html body[data-page="blog-post"] :is(.post-content a,.blog-back-link):hover {color:var(--prose-link-hover)}
+html body .blog-card .card-content h3 {margin:0 0 .4rem;font-size:1.125rem;line-height:1.4}
+html body .blog-card .card-content h3 a {
+  color:var(--paper-link);
+  text-decoration:underline;
+  text-decoration-thickness:1px;
+  text-underline-offset:.17em;
+}
+html body .blog-card .card-content p.summary {
+  margin:.25rem 0 .75rem;
+  color:var(--text-main);
+  font-size:1rem;
+  line-height:1.55;
+}
+html body .blog-card-meta {margin:0 0 .5rem}
+html body .blog-card .post-tags {margin:0}
+html body .blog-tools-slot .blog-tools {border-radius:16px}
+html body :is(.blog-card,.blog-tools,.blog-post-top-row,.post-content) :is(a,summary,button,input):focus-visible {
+  outline:2px solid var(--paper-link);
+  outline-offset:2px;
+}
+@media (min-width:1200px) {
+  html body:is([data-page="blog-list"],[data-page="blog-post"]) .right-rail {
+    top:28px;
+    width:auto;
+    max-height:calc(100svh - 56px);
+    margin:0;
+    padding:0;
+  }
+  html body:is([data-page="blog-list"],[data-page="blog-post"]) .right-rail > .utility-panel {
+    padding:13px;
+    border:1px solid var(--glass-edge);
+    border-radius:15px;
+    background:var(--glass-panel)!important;
+    box-shadow:0 4px 14px -9px var(--glass-shadow)!important;
+    -webkit-backdrop-filter:blur(8px)!important;
+    backdrop-filter:blur(8px)!important;
+  }
+}
+
+@media (min-width:1200px) and ((prefers-reduced-transparency:reduce) or (prefers-contrast:more)) {
+  html body:is([data-page="blog-list"],[data-page="blog-post"]) .right-rail > .utility-panel {
+    background:var(--paper-glass)!important;
+    -webkit-backdrop-filter:none!important;
+    backdrop-filter:none!important;
+  }
+}

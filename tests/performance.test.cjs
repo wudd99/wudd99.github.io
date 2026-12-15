@@ -276,6 +276,7 @@ test('each page builds matching directory links and transfers the selected state
   const directory = layout.slice(layout.indexOf('  function initDirectory()'), layout.indexOf('  initDirectory();'));
   const examples = [
     {page: 'home', path: '/', entries: [['about', 'About'], ['publications', 'Publications'], ['poster', 'Posters'], ['service', 'Academic Service'], ['contact', 'Contact']]},
+    {page: 'news', path: '/news/', entries: [['year-2026', '2026'], ['year-2025', '2025']]},
     {page: 'blog-list', path: '/blog/', entries: [['blog', "Capybara's Blog"], ['blog-results', 'Posts']]},
     {page: 'blog-post', path: '/blog/test/', entries: [['the-capybara-experience', 'The Capybara Experience'], ['watch-and-enjoy', 'Watch and Enjoy'], ['conclusion', 'Conclusion']]}
   ];
@@ -297,7 +298,7 @@ test('each page builds matching directory links and transfers the selected state
       };
     }
     const targets = entries.map(([id, label], index) => ({
-      id, textContent: label, tagName: page === 'blog-post' ? 'H2' : 'SECTION',
+      id, textContent: label, tagName: page === 'blog-post' || page === 'news' ? 'H2' : 'SECTION',
       getBoundingClientRect: () => ({top: index * 200})
     }));
     const navs = [element('nav'), element('nav'), element('nav')];
@@ -306,7 +307,7 @@ test('each page builds matching directory links and transfers the selected state
     r.document.getElementById = id => targets.find(target => target.id === id);
     r.document.querySelector = selector => selector === '#blog .blog-title-row h2' ? targets[0] : null;
     r.document.querySelectorAll = selector => {
-      if (selector === '.post-content h2,.post-content h3') return targets;
+      if (selector === '.post-content h2,.post-content h3' || selector === '#news h2') return targets;
       if (selector === '.page-toc a') return links();
       if (selector.includes(' nav')) return navs;
       return [];

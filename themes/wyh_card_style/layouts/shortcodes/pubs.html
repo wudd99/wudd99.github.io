@@ -1,5 +1,7 @@
-<details class="inline-toc"><summary>On this page</summary>{{ partial "base/page-directory.html" .Page }}</details>
 <div class="publications-section" id="publications">
-  <h2>{{ .Get "title" }}</h2>
-  <div class="home-tools-slot"></div>{{ .Inner | safeHTML }}
+  <div class="publications-heading">
+    <h2>{{ .Get "title" }}</h2>
+    <div class="home-tools-slot"></div>
+  </div>
+  {{ .Inner | safeHTML }}
 </div>

@@ -28,7 +28,7 @@
   (function() {
     try {
       var root = document.documentElement;
-      var isDark = localStorage.getItem('dark-mode') === 'true';
+      var isDark = (localStorage.getItem('dark-mode') ?? String(matchMedia('(prefers-color-scheme: dark)').matches)) === 'true';
       root.classList.add('js-enabled');
       root.classList.toggle('dark-mode', isDark);
       root.dataset.theme = isDark ? 'dark' : 'light';
@@ -66,3 +66,7 @@
 {{ with resources.Get "css/text-links.css" | fingerprint }}<link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}">{{ end }}
 
 {{ with resources.Get "css/mobile-menu-glass.css" | fingerprint }}<link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}">{{ end }}
+
+{{ range slice "site-ui" "sand-mist" }}
+  {{ with resources.Get (printf "css/%s.css" .) | fingerprint }}<link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}">{{ end }}
+{{ end }}

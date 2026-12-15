@@ -1,16 +1,16 @@
 <!DOCTYPE html>
 <html lang="{{ .Site.Language.LanguageCode | default "en" }}">
 <head>{{ partial "base/head.html" . }}</head>
-<body data-page="{{ if .IsHome }}home{{ else if eq .Kind "section" }}blog-list{{ else }}blog-post{{ end }}">
+<body data-page="{{ if .IsHome }}home{{ else if eq .Layout "news" }}news{{ else if eq .Kind "section" }}blog-list{{ else }}blog-post{{ end }}">
 {{ partial "base/page-start.html" . }}
 <div class="container">
 {{ partial "base/sidebar.html" . }}
 <main class="main-content" id="main-content">
-{{ if .IsHome }}<h1 class="visually-hidden">{{ .Site.Title }}</h1>{{ end }}
-<div class="content-area">{{ block "main" . }}{{ end }}</div>
-{{ partial "base/footer.html" . }}
+<div class="content-area"{{ if eq .Layout "news" }} id="news"{{ end }}>{{ block "main" . }}{{ end }}</div>
+{{ if eq .Section "blog" }}{{ partial "base/footer.html" . }}{{ end }}
 </main>
-{{ partial "base/right-rail.html" . }}
+{{ if .IsHome }}{{ partial "research-rail.html" . }}{{ end }}
+{{ if eq .Section "blog" }}{{ partial "base/right-rail.html" . }}{{ else }}{{ partial "base/footer.html" . }}{{ end }}
 </div>
 {{ partial "base/scripts.html" . }}
 </body>

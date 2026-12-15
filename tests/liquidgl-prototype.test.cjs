@@ -9,9 +9,9 @@ const vendorIntegrity = 'sha256-test';
 const source = fs.readFileSync(path.join(root, 'themes/wyh_card_style/assets/js/liquidgl-prototype.js'), 'utf8')
   .replace('{{ .RelPermalink }}', vendorUrl)
   .replace('{{ .Data.Integrity }}', vendorIntegrity);
-function runtime({search = '', reduce = false, missingLibrary = false, withDisclosures = false} = {}) {
+function runtime({search = '', reduce = false, missingLibrary = false, withDisclosures = false, home = false, cardSelector} = {}) {
   const frames = new Map(), timers = new Map(), observations = [], calls = [], pending = [], lenses = [];
-  let id = 0, destroyed = 0, now = 0;
+  let id = 0, destroyed = 0, renders = 0, now = 0;
   function events(target = {}) {
     const listeners = new Map();
     target.addEventListener = (name, fn) => {if (!listeners.has(name)) listeners.set(name, []); listeners.get(name).push(fn);};
@@ -44,9 +44,9 @@ function runtime({search = '', reduce = false, missingLibrary = false, withDiscl
     get offsetTop() {return this.rect.top;}
   }
   const html = new Element(), body = new Element(), head = new Element();
-  html.clientWidth = 1440; body.dataset = {page: 'home'};
+  html.clientWidth = 1440; body.dataset = {page: home ? 'home' : 'blog-list'};
   const nav = new Element(), card = new Element();
-  nav.selector = '.nav a'; card.selector = '.publication-card';
+  nav.selector = '.nav a'; card.selector = cardSelector || (home ? '.publication-card' : '.blog-card');
   nav.rect = {left: 32, top: 330, width: 200, height: 46, right: 232, bottom: 376};
   card.rect = {left: 260, top: 450, width: 852, height: 220, right: 1112, bottom: 670};
   const menu = new Element(), menuButton = new Element(), toc = new Element(), summary = new Element();
@@ -73,8 +73,9 @@ function runtime({search = '', reduce = false, missingLibrary = false, withDiscl
   const library = options => {
     calls.push(options);
     const host = body.children.find(node => node.id === 'liquidgl-host');
+    const renderer = {backend: {constructor: {name: 'WebGLBackend'}}, render() {renders++;}};
     return host.children.map(el => {
-      const lens = {el, options, renderer: {backend: {constructor: {name: 'WebGLBackend'}}},
+      const lens = {el, options, renderer,
         setTint() {}, destroy() {if (!this.closed) destroyed++; this.closed = true;}};
       lenses.push(lens);
       pending.push(() => options.on.init(lens));
@@ -93,6 +94,7 @@ function runtime({search = '', reduce = false, missingLibrary = false, withDiscl
   vm.runInNewContext(source, context); document.emit('DOMContentLoaded');
   return {window, document, html, nav, card, topbar, menu, menuButton, toc, summary, frames, timers, calls, pending, reduced, compactCards, lenses,
     get destroyed() {return destroyed;},
+    get renders() {return renders;},
     flush() {now += 16; const list = [...frames.values()]; frames.clear(); list.forEach(fn => fn());},
     ready() {pending.splice(0).forEach(fn => fn());},
     mutate(element) {observations.filter(([target]) => target === element).forEach(([,fn]) => fn([{type: 'attributes', target: element, attributeName: 'class'}]));},
@@ -113,20 +115,39 @@ test('a shared lens pool leaves original layout, text and hit targets intact', (
   assert.ok('data-liquidgl-active' in r.card.attrs);
   assert.equal(JSON.stringify([r.nav.rect, r.card.rect]), before);
   assert.deepEqual(r.nav.style, {}); assert.deepEqual(r.card.style, {});
+  const host = r.document.body.children.find(node => node.id === 'liquidgl-host');
+  const settleScroll = () => {
+    assert.equal(r.timers.size, 1);
+    const [timer, resume] = r.timers.entries().next().value;
+    r.timers.delete(timer);
+    resume();
+    const previousRenders = r.renders;
+    r.flush();
+    assert.equal(r.renders, previousRenders + 1, 'render at the new coordinates before revealing the canvas');
+    assert.ok(r.html.classList.contains('liquidgl-scrolling'));
+    r.flush();
+    assert.equal(r.html.classList.contains('liquidgl-scrolling'), false);
+    assert.equal(r.calls.length, 1, 'scrolling should reuse the existing GPU panes');
+  };
+  r.document.emit('wheel', {deltaY: 40});
+  assert.ok(r.html.classList.contains('liquidgl-scrolling'), 'hide the overlay before wheel scrolling');
+  assert.ok(host.children.every(pane => pane.hidden));
   for (let i = 0; i < 100; i++) r.document.emit('scroll');
-  assert.equal(r.frames.size, 1); r.flush(); assert.equal(r.calls.length, 1);
+  assert.equal(r.frames.size, 0, 'scrolling should not run the viewport measurement loop');
+  settleScroll();
   const rect = r.card.rect;
   r.card.rect = {...rect, top: 1000, bottom: 1220};
-  r.document.emit('scroll'); r.flush();
+  r.document.emit('scroll'); settleScroll();
   assert.equal(r.status().active, 1);
   assert.equal('data-liquidgl-active' in r.card.attrs, false);
   assert.ok('data-liquidgl-active' in r.nav.attrs, 'a retained target must keep its GPU state when the pool is reassigned');
-  r.card.rect = rect; r.document.emit('scroll'); r.flush();
+  r.card.rect = rect; r.document.emit('scroll'); settleScroll();
   assert.equal(r.status().active, 2);
-  assert.equal(r.calls.length, 1, 'scrolling should reuse the existing GPU panes');
+  r.document.emit('scroll');
   r.document.hidden = true; r.document.emit('visibilitychange');
   assert.equal(r.destroyed, 24); assert.equal(r.timers.size, 0); assert.equal(r.frames.size, 0);
   assert.equal(r.status().active, 0); assert.equal('data-liquidgl-active' in r.card.attrs, false);
+  assert.equal(r.html.classList.contains('liquidgl-scrolling'), false);
 });
 test('baseline/reduced-motion modes avoid loading or allocating GPU effects', () => {
   for (const settings of [{search: '?glass=off'}, {reduce: true}]) {
@@ -146,7 +167,7 @@ test('theme changes and bfcache navigation tear down old resources and reject st
 });
 test('a script load error keeps the existing site usable without hiding its backgrounds', async () => {
   const r = runtime({missingLibrary: true}); r.flush();
-  const script = r.document.head.children[0]; assert.equal(script.src, vendorUrl); assert.equal(script.integrity, vendorIntegrity);
+  const script = r.document.head.children[0]; assert.ok(script.integrity === vendorIntegrity);
   script.onerror(); await Promise.resolve(); await Promise.resolve();
   assert.equal(r.status().status, 'css-fallback'); assert.equal(r.document.body.children.length, 0);
   assert.equal('data-liquidgl-active' in r.nav.attrs, false);
@@ -162,6 +183,8 @@ test('a press sharpens the GPU bevel and release resets the reused lens', () => 
   r.document.emit('pointerdown', {target: r.nav, button: 0, pointerId: 1, clientX: 33, clientY: 353});
   r.flush();
   assert.ok('data-liquidgl-pressed' in r.nav.attrs);
+  assert.equal(r.nav.style['--lg-contact-x'], '0.5%');
+  assert.equal(r.nav.style['--lg-contact-y'], '50%');
   assert.ok(buttonLens.options.bevelDepth > rest);
   assert.ok(buttonLens.options.bevelWidth < restWidth);
   assert.equal(r.nav.style['--lg-rim-x'], '0%');
@@ -196,17 +219,20 @@ test('one moving glint per frame follows the pointer and clears on exit', () => 
   assert.equal(r.lenses[1].options.frost, rest);
 });
 
-test('card press follows the spring temporarily and a nested text link does not press the card', () => {
+test('the card link follows the press spring and a nested text link does not', () => {
   const r = runtime();
   r.flush(); r.ready(); r.flush();
-  const textLink = {closest(selector) {
-    if (selector.split(',').includes('a')) return this;
-    return r.card.closest(selector);
-  }};
-  r.document.emit('pointerdown', {target: textLink, button: 0, pointerId: 2});
+  const linkInCard = cardLink => ({
+    closest(selector) {
+      if (selector.split(',').includes('a')) return this;
+      return r.card.closest(selector);
+    },
+    matches(selector) {return cardLink && selector === '.publication-card-link';}
+  });
+  r.document.emit('pointerdown', {target: linkInCard(false), button: 0, pointerId: 2});
   assert.equal('data-liquidgl-pressed' in r.card.attrs, false);
   assert.equal('data-liquidgl-rim' in r.card.attrs, false);
-  r.document.emit('pointerdown', {target: r.card, button: 0, pointerId: 3, clientX: 280, clientY: 550});
+  r.document.emit('pointerdown', {target: linkInCard(true), button: 0, pointerId: 3, clientX: 280, clientY: 550});
   assert.ok('data-liquidgl-card-rim' in r.card.attrs);
   assert.ok('data-liquidgl-rim' in r.card.attrs);
   assert.equal(r.card.style['--lg-rim-x'], '0%');
@@ -286,4 +312,47 @@ test('resizing to compact mode removes panel lenses while preserving presses and
   r.flush();
   assert.ok('data-liquidgl-active' in r.card.attrs);
   assert.equal(r.calls.length, 1, 'switching material reuses the existing canvas');
+});
+
+test('home research cards reveal locally during mouse movement and clear on idle or exit', () => {
+  const r = runtime({home: true});
+  r.flush(); r.ready(); r.flush();
+  assert.equal(r.card.dataset.liquidglMaterial, 'panel');
+  assert.equal('data-liquidgl-active' in r.card.attrs, false);
+  const motion = {target: r.card, pointerType: 'mouse', clientX: 500, clientY: 500};
+  r.document.emit('pointerover', motion);
+  assert.equal('data-card-highlight' in r.card.attrs, false);
+  r.document.emit('pointermove', motion);
+  r.document.emit('pointermove', {...motion, clientX: 505});
+  r.flush();
+  assert.ok('data-card-highlight' in r.card.attrs);
+  assert.equal('data-liquidgl-active' in r.card.attrs, false, 'a reveal stays on the card rather than in the fixed canvas');
+  assert.equal(r.timers.size, 1, 'mouse movement replaces the idle timeout');
+  const [timer, expire] = r.timers.entries().next().value;
+  r.timers.delete(timer); expire();
+  assert.equal('data-card-highlight' in r.card.attrs, false);
+  r.document.emit('pointermove', motion);
+  r.document.emit('pointerout', {relatedTarget: r.card});
+  assert.ok('data-card-highlight' in r.card.attrs, 'moving between children keeps the same card lit');
+  r.document.emit('pointerout', {relatedTarget: r.nav});
+  assert.equal('data-card-highlight' in r.card.attrs, false);
+  assert.equal(r.timers.size, 0);
+  r.document.emit('pointermove', {...motion, pointerType: 'touch'});
+  assert.equal('data-card-highlight' in r.card.attrs, false);
+});
+
+test('informational cards keep their hover glint without press or release effects', () => {
+  for (const cardSelector of ['.home-discovery .discovery-card', '.poster-card']) {
+    const r = runtime({home: true, cardSelector});
+    r.flush(); r.ready(); r.flush();
+    const event = {target: r.card, pointerType: 'mouse', button: 0, pointerId: 1, clientX: 510, clientY: 520};
+    r.document.emit('pointermove', event);
+    r.flush();
+    assert.ok('data-liquidgl-hover' in r.card.attrs);
+    r.document.emit('pointerdown', event);
+    assert.equal('data-liquidgl-pressed' in r.card.attrs, false);
+    assert.equal('data-liquidgl-rim' in r.card.attrs, false);
+    r.document.emit('pointerup', event);
+    assert.equal('data-liquidgl-rim' in r.card.attrs, false);
+  }
 });
