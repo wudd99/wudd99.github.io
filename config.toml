@@ -17,6 +17,9 @@ disableKinds = ["taxonomy", "term"]
   home = ["HTML", "RSS"]
   section = ["HTML", "RSS", "SearchIndex"]
 
+[services.googleAnalytics]
+  id = 'G-VH777KXG9K'
+
 [params]
   description = "Yihao Wu (吴逸豪) is a PhD student in Electrical and Computer Engineering at UCSB. His research focuses on Ising and Potts machines, integrated circuits, and hardware accelerators."
   profileLight = "/images/profile-light.webp"

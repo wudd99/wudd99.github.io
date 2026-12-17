@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  {{ if hugo.IsProduction }}{{ template "_internal/google_analytics.html" . }}{{ end }}
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="canonical" href="https://yihaow.com/research-timeline/">
   <meta name="description" content="Yihao Wu’s research timeline, from early IC work to the m-Zephyr and COBI Ising chips.">

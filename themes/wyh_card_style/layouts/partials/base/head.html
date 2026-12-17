@@ -1,5 +1,6 @@
 {{ with resources.Get "css/liquidgl-prototype.css" | fingerprint }}<link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}">{{ end }}
   <meta charset="UTF-8">
+  {{ if hugo.IsProduction }}{{ template "_internal/google_analytics.html" . }}{{ end }}
 <title>{{ if .IsHome }}{{ .Site.Title }}{{ else }}{{ .Title }} | {{ .Site.Params.name_en }}{{ end }}</title>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <script id="background-choice">
